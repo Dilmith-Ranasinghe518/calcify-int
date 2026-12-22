@@ -28,7 +28,11 @@ function Card({ item, index, progress }: { item: (typeof work)[number]; index: n
         <span className={styles.num}>Concept 0{index + 1}</span>
       </div>
       <div className={styles.body}>
-        <h3>{item.title}</h3>
+        <h3>
+          <Link href={item.servicePath} className={styles.cardTitleLink}>
+            {item.title}
+          </Link>
+        </h3>
         <p>{item.body}</p>
         <ul className={styles.stack} aria-label="Typical stack">
           {item.stack.map((t) => (

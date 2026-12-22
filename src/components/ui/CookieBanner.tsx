@@ -30,7 +30,7 @@ export default function CookieBanner() {
 
   return (
     <section className="cookie-banner" role="region" aria-labelledby="cookie-banner-title">
-      <h2 id="cookie-banner-title" className="eyebrow">Cookies</h2>
+      <p id="cookie-banner-title" className="eyebrow">Cookies</p>
       <p>
         We&rsquo;d like to use Google Analytics cookies to understand how people use this site, so we can
         improve it. If you decline, no analytics cookies are set.{" "}

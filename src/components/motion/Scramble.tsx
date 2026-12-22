@@ -107,11 +107,8 @@ export function HoverScramble({ text, className = "" }: { text: string; classNam
   }, [text]);
 
   return (
-    <span className="relative inline-block">
-      <span className="sr-only">{text}</span>
-      <span ref={ref} aria-hidden="true" className={className}>
-        {text}
-      </span>
+    <span ref={ref} className={`relative inline-block ${className}`}>
+      {text}
     </span>
   );
 }

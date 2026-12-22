@@ -5,17 +5,12 @@ import { startTransition, useActionState, useState, type FormEvent } from "react
 import SubHero from "./SubHero";
 import { sendEnquiry } from "@/app/contact/actions";
 import Magnetic from "@/components/motion/Magnetic";
-import { brand } from "@/lib/content";
+import FaqSection from "@/components/sections/FaqSection";
+import { brand, contactSteps, pageFaqs } from "@/lib/content";
 import { BUDGETS, INTERESTS, type EnquiryState } from "@/lib/enquiry";
 import { getRecaptchaToken, RECAPTCHA_SITE_KEY } from "@/lib/recaptcha";
 import Script from "next/script";
 import styles from "./pages.module.css";
-
-const NEXT = [
-  ["You tell us the problem", "A few lines is plenty — what you want to change and why now."],
-  ["We set up a short call", "We ask the awkward questions early, so the plan is real."],
-  ["You get a plan and a quote", "Scope, timeline, team and price — in writing, no obligation."],
-];
 
 const DirectContact = () => (
   <>
@@ -62,9 +57,9 @@ export default function ContactPage() {
       <SubHero
         index="01"
         eyebrow="Contact"
-        label="Let's make the next move."
-        lines={["Let’s make", <em key="em">the next move.</em>]}
-        intro="Tell us what you're trying to change. We'll come back with a point of view, a practical path forward and the right people to make it happen."
+        label="Start your software project."
+        lines={["Start your", <em key="em">software project.</em>]}
+        intro="Tell Calcify International in Colombo what you're trying to change. We'll come back with a point of view, a practical path forward and a written scope and quote for your team in Sri Lanka or worldwide."
       />
 
       <section className={styles.contact} data-lattice="calm">
@@ -76,7 +71,7 @@ export default function ContactPage() {
             Bring us the <em>hard part.</em>
           </h2>
           <ol className={styles.next}>
-            {NEXT.map(([title, body], i) => (
+            {contactSteps.map(({ title, body }, i) => (
               <li key={title}>
                 <span>0{i + 1}</span>
                 <div>
@@ -87,6 +82,12 @@ export default function ContactPage() {
             ))}
           </ol>
           <dl className={styles.details} data-touch-pad>
+            <div>
+              <dt>Location &amp; Hours</dt>
+              <dd>
+                {brand.location} ({brand.timezone}) · APAC, UK/EU &amp; US overlap
+              </dd>
+            </div>
             <div>
               <dt>Email</dt>
               <dd>
@@ -258,6 +259,15 @@ export default function ContactPage() {
           </form>
         )}
       </section>
+
+      <FaqSection
+        index="03"
+        eyebrow="FAQ"
+        subtitle="Project enquiries"
+        heading="Before you"
+        accent="write."
+        items={pageFaqs.contact}
+      />
     </div>
   );
 }

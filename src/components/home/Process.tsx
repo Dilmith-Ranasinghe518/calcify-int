@@ -3,40 +3,8 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import { useRef, useState } from "react";
 import RevealText from "@/components/motion/RevealText";
+import { processSteps } from "@/lib/content";
 import styles from "./Process.module.css";
-
-const STEPS = [
-  {
-    name: "Discover",
-    time: "Week 1",
-    body: "Workshops with your team to map the workflows, the users and the numbers that matter.",
-    artifact: "discovery-notes.md",
-  },
-  {
-    name: "Architect",
-    time: "Weeks 2–3",
-    body: "Data model, integrations and screen blueprints — agreed before a line of production code.",
-    artifact: "architecture.svg",
-  },
-  {
-    name: "Build",
-    time: "Two-week sprints",
-    body: "Working software every sprint, demoed to you, with tests and code review on every change.",
-    artifact: "sprint-12.diff",
-  },
-  {
-    name: "Launch",
-    time: "Release day",
-    body: "Zero-downtime release, data migration and hands-on training for the people who will use it.",
-    artifact: "release v1.0.0",
-  },
-  {
-    name: "Scale",
-    time: "Ongoing",
-    body: "Monitoring, support and a living roadmap — we stay on to make it better every month.",
-    artifact: "status: healthy",
-  },
-];
 
 /**
  * Ch.05 — the engagement as a timeline. The spine draws itself as you read
@@ -50,7 +18,7 @@ export default function Process({ index = "05" }: { index?: string }) {
   const line = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   useMotionValueEvent(scrollYProgress, "change", (p) => {
-    const next = Math.min(STEPS.length - 1, Math.max(0, Math.floor(p * STEPS.length)));
+    const next = Math.min(processSteps.length - 1, Math.max(0, Math.floor(p * processSteps.length)));
     setActive((prev) => (prev === next ? prev : next));
   });
 
@@ -77,10 +45,10 @@ export default function Process({ index = "05" }: { index?: string }) {
                   0{active + 1}
                 </motion.span>
               </AnimatePresence>
-              <small>/ 0{STEPS.length}</small>
+              <small>/ 0{processSteps.length}</small>
             </div>
             <p className={styles.current} aria-hidden="true">
-              {STEPS[active].name} · {STEPS[active].time}
+              {processSteps[active].name} · {processSteps[active].time}
             </p>
           </div>
         </div>
@@ -90,7 +58,7 @@ export default function Process({ index = "05" }: { index?: string }) {
             <motion.i style={{ scaleY: line }} />
           </span>
           <ol ref={listRef}>
-            {STEPS.map((s, i) => (
+            {processSteps.map((s, i) => (
               <li key={s.name} data-reached={i <= active}>
                 <span className={styles.dot} aria-hidden="true" />
                 <div className={styles.row}>

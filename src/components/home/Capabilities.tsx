@@ -41,7 +41,6 @@ export default function Capabilities() {
         {FEATURED.map((f, i) => {
           const service = services.find(({ slug }) => slug === f.slug);
           if (!service) return null;
-          const title = service.title.replace(" Development", "");
 
           return (
             <Reveal key={f.slug} delay={(i % 3) * 90} className={styles[f.size]}>
@@ -51,10 +50,11 @@ export default function Capabilities() {
                 </div>
                 <div className={styles.copy}>
                   <span className={styles.index}>0{i + 1}</span>
-                  <h3>{title}</h3>
+                  <h3>{service.title}</h3>
                   <p>{f.blurb}</p>
                 </div>
-                <Link href={service.path} prefetch={false} className={styles.cardLink} aria-label={`Explore ${service.title}`}>
+                <Link href={service.path} className={styles.cardLink} aria-label={`Explore ${service.title}`}>
+                  <span className="sr-only">{`Explore ${service.title}`}</span>
                   <span aria-hidden="true" className={styles.arrow}>
                     ↗
                   </span>
@@ -68,7 +68,7 @@ export default function Capabilities() {
       <div className={styles.more}>
         <span>Also</span>
         {MORE.map((s) => (
-          <Link key={s.slug} href={s.path} prefetch={false} className={styles.chip}>
+          <Link key={s.slug} href={s.path} className={styles.chip}>
             {s.title}
           </Link>
         ))}

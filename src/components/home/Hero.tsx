@@ -55,30 +55,24 @@ export default function Hero() {
         </motion.div>
 
         <h1 className={styles.title}>
-          <span className="sr-only">
-            Engineering software, AI systems, data platforms, cloud, ERP and mobile apps at scale.
+          <RevealText as="span" onMount delay={0.15} lines={["Engineering"]} />
+          <span className={styles.cycleRow}>
+            <motion.span
+              className={styles.cycleBracket}
+              initial={false}
+              animate={{ opacity: 1 }}
+            >
+              <CyclingWord words={WORDS} className={styles.cycle} />
+              <span className={styles.caret} aria-hidden="true" />
+            </motion.span>
           </span>
-          <span aria-hidden="true">
-            <RevealText as="div" onMount delay={0.15} lines={["Engineering"]} />
-            <span className={styles.cycleRow}>
-              <motion.span
-                className={styles.cycleBracket}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.75, duration: 0.6 }}
-              >
-                <CyclingWord words={WORDS} className={styles.cycle} />
-                <span className={styles.caret} />
-              </motion.span>
-            </span>
-            <RevealText as="div" onMount delay={0.3} lines={["at scale."]} />
-          </span>
+          <RevealText as="span" onMount delay={0.3} lines={["at scale."]} />
         </h1>
 
         <div className={styles.bottom}>
           <p className={styles.lede}>
-            We design and engineer the platforms ambitious companies need to run on — ERP, customer apps and AI
-            that actually ships.
+            Custom software, ERP platforms, customer apps and AI engineered in Colombo, Sri Lanka for ambitious teams
+            worldwide.
           </p>
           <motion.div
             className={styles.actions}

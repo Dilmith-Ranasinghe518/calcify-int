@@ -5,12 +5,14 @@ import BuildSequence from "@/components/home/build/BuildSequence";
 import Capabilities from "@/components/home/Capabilities";
 import WorkRail from "@/components/home/WorkRail";
 import Process from "@/components/home/Process";
+import FaqSection from "@/components/sections/FaqSection";
 import ClosingCta from "@/components/home/ClosingCta";
+import { pageFaqs } from "@/lib/content";
 
 /**
  * The homepage as one scroll story:
  * hero → proof → who we are → how we build (pinned) → capabilities →
- * selected work (horizontal) → process → contact.
+ * selected work (horizontal) → process → FAQ → contact.
  */
 export default function HomeExperience() {
   return (
@@ -22,7 +24,15 @@ export default function HomeExperience() {
       <Capabilities />
       <WorkRail />
       <Process />
-      <ClosingCta />
+      <FaqSection
+        index="06"
+        eyebrow="FAQ"
+        subtitle="Direct answers"
+        heading="Common"
+        accent="questions."
+        items={pageFaqs.home}
+      />
+      <ClosingCta index="07" />
     </div>
   );
 }

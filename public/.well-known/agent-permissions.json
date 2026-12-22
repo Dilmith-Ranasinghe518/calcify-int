@@ -1,0 +1,44 @@
+{
+  "schema_version": "0.1",
+  "organization": "Calcify International",
+  "website": "https://www.calcifyint.com",
+  "location": "Colombo, Sri Lanka (Asia/Colombo, UTC+5:30)",
+  "service_area": ["Sri Lanka", "Australia", "United Kingdom", "United States", "Asia-Pacific", "Worldwide"],
+  "discovery": {
+    "llms_txt": "https://www.calcifyint.com/llms.txt",
+    "llms_full_txt": "https://www.calcifyint.com/llms-full.txt",
+    "sitemap_xml": "https://www.calcifyint.com/sitemap.xml",
+    "markdown_endpoints": [
+      "https://www.calcifyint.com/index.md",
+      "https://www.calcifyint.com/services.md",
+      "https://www.calcifyint.com/about.md",
+      "https://www.calcifyint.com/contact.md",
+      "https://www.calcifyint.com/privacy.md",
+      "https://www.calcifyint.com/services/erp-development.md",
+      "https://www.calcifyint.com/services/web-development.md",
+      "https://www.calcifyint.com/services/ai-development.md",
+      "https://www.calcifyint.com/services/mobile-app-development.md",
+      "https://www.calcifyint.com/services/cloud-solutions.md",
+      "https://www.calcifyint.com/services/cybersecurity.md",
+      "https://www.calcifyint.com/services/digital-transformation.md",
+      "https://www.calcifyint.com/services/data-analytics.md",
+      "https://www.calcifyint.com/services/software-qa-testing.md"
+    ]
+  },
+  "access_policy": {
+    "public_content": "allow_read_and_citation",
+    "attribution": "Cite Calcify International (https://www.calcifyint.com). Example platforms listed under Work are capability concepts, not published client case studies.",
+    "actions": {
+      "project_enquiry_form": {
+        "url": "https://www.calcifyint.com/contact",
+        "automated_submission": "disallowed",
+        "reason": "Protected by reCAPTCHA v3 and rate limiting for human project enquiries.",
+        "human_handoff": {
+          "email": "mailto:hello@calcifyint.com",
+          "phone": "tel:+94717170333",
+          "whatsapp": "https://wa.me/94717170333"
+        }
+      }
+    }
+  }
+}

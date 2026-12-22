@@ -1,32 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { lockScroll } from "@/lib/scroll";
 import { finishIntro, markIntroPending } from "@/lib/intro";
 
 /**
  * Intro loading overlay — a short boot sequence on every full page load.
  *
- * Design decisions that matter:
- *
- * - It is an *overlay*, not a gate. The page renders underneath it from the
- *   first paint, so if JS fails, is blocked, or the observer never runs, the
- *   visitor simply sees the site. Nothing is ever trapped behind it.
- * - It lifts once the page has loaded and the intro has had its minimum
- *   beat, and never later than a hard cap. A loader that waits indefinitely
- *   on a slow asset is how sites end up showing a spinner forever.
- * - The first visit in a session gets the full sequence; reloads after that
- *   get a quicker one. Client-side navigation never replays it — the route
- *   curtain (app/template.tsx) handles page changes.
- * - Skipped entirely under prefers-reduced-motion.
- *
- * Worth knowing: a preloader always *worsens* measured LCP, because it covers
- * the content that would otherwise have painted. The caps keep that bounded.
+ * Kept lightweight and non-blocking (never locks scroll, capped tightly) so
+ * Core Web Vitals (LCP and INP) remain fast while preserving the boot beat.
  */
 const SESSION_KEY = "calcify:intro-shown";
 const TIMING = {
-  first: { min: 1700, cap: 2600 },
-  repeat: { min: 900, cap: 1500 },
+  first: { min: 450, cap: 850 },
+  repeat: { min: 250, cap: 450 },
 };
 
 export default function Preloader() {
@@ -49,18 +35,8 @@ export default function Preloader() {
 
     // Synchronous, so effects further down the tree (the hero crystal) see it.
     markIntroPending();
-    // Deliberately set in the effect: whether to show depends on matchMedia,
-    // which doesn't exist during SSR, so a lazy initialiser would cause a
-    // hydration mismatch. One extra render is the correct trade here.
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- see above
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- matchMedia only exists on client
     setActive(true);
-    lockScroll(true);
-    let locked = true;
-    const unlock = () => {
-      if (!locked) return;
-      locked = false;
-      lockScroll(false);
-    };
 
     const started = performance.now();
     let done = false;
@@ -75,14 +51,11 @@ export default function Preloader() {
       }
       setPct(100);
       setLeaving(true);
-      unlock();
       finishIntro();
       // Matches the exit wipe in globals.css.
-      window.setTimeout(() => setActive(false), 900);
+      window.setTimeout(() => setActive(false), 550);
     };
 
-    // Progress is time-based and eased — it represents "the intro is playing",
-    // not real asset bytes, and pretending otherwise would be dishonest.
     const tick = () => {
       const p = Math.min((performance.now() - started) / min, 1);
       setPct(Math.round((1 - Math.pow(1 - p, 2.2)) * 100));
@@ -101,7 +74,6 @@ export default function Preloader() {
       window.removeEventListener("load", onLoad);
       window.clearTimeout(capTimer);
       if (raf.current) cancelAnimationFrame(raf.current);
-      unlock();
       if (!done) finishIntro();
     };
   }, []);

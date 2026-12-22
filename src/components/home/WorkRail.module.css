@@ -139,6 +139,14 @@
   line-height: 1;
 }
 
+.cardTitleLink {
+  transition: color 0.2s;
+}
+
+.cardTitleLink:hover {
+  color: var(--c-accent);
+}
+
 .body p {
   grid-column: 1;
   display: -webkit-box;

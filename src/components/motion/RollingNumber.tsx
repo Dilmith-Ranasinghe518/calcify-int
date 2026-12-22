@@ -1,15 +1,16 @@
 "use client";
 
 import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
 const DIGITS = "0123456789";
 
 /**
  * Odometer-style figure: every digit is a 0–9 strip that rolls into place
- * when the number scrolls into view. Prefixes, suffixes and separators
- * ("$", "M+", ".", "%") sit still beside the rolling digits.
+ * when the number scrolls into view. Renders a single clean value during SSR
+ * and mounts the rolling strips after hydration so DOM extractors never see
+ * repeated digit strips.
  */
 export default function RollingNumber({
   value,
@@ -24,7 +25,21 @@ export default function RollingNumber({
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduced = useReducedMotion();
-  const settled = inView || reduced;
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate clean SSR figure into odometer
+    setMounted(true);
+  }, []);
+
+  if (!mounted || reduced) {
+    return (
+      <span ref={ref} className={`rolling-number ${className}`}>
+        {value}
+      </span>
+    );
+  }
+
   const chars = Array.from(value);
   const digitCount = chars.filter((c) => DIGITS.includes(c)).length;
   let seen = 0;
@@ -44,13 +59,13 @@ export default function RollingNumber({
         const d = Number(c);
         // Later digits travel further (an extra lap) so the roll reads as counting.
         const laps = digitCount - order;
-        const offset = settled ? d + laps * 10 : 0;
+        const offset = inView ? d + laps * 10 : 0;
         return (
           <span key={i} aria-hidden="true" className="rolling-digit">
             <span
               className="rolling-strip"
               style={{
-                transform: `translateY(-${offset * 10 / (laps + 1)}%)`,
+                transform: `translateY(-${(offset * 10) / (laps + 1)}%)`,
                 transitionDelay: `${delay + order * 0.08}s`,
               }}
             >

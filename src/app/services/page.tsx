@@ -1,7 +1,7 @@
 import ServicesPage from "@/components/pages/ServicesPage";
 import JsonLd from "@/components/JsonLd";
-import { services } from "@/lib/content";
-import { breadcrumbSchema, pageMetadata, SITE_URL, webPageSchema } from "@/lib/site";
+import { pageFaqs, services } from "@/lib/content";
+import { breadcrumbSchema, faqSchema, pageMetadata, serviceId, SITE_URL, webPageSchema } from "@/lib/site";
 
 const title = "Software Development Services | Calcify International";
 const description =
@@ -16,14 +16,20 @@ const schema = {
       ...webPageSchema("CollectionPage", "/services", title, description),
       mainEntity: {
         "@type": "ItemList",
-        itemListElement: services.map(({ path, title: name }, index) => ({
+        itemListElement: services.map(({ path, title: name, description: desc }, index) => ({
           "@type": "ListItem",
           position: index + 1,
-          name,
-          url: `${SITE_URL}${path}`,
+          item: {
+            "@type": "Service",
+            "@id": serviceId(path),
+            name,
+            description: desc,
+            url: `${SITE_URL}${path}`,
+          },
         })),
       },
     },
+    faqSchema("/services", pageFaqs.services),
     breadcrumbSchema([
       { name: "Home", path: "/" },
       { name: "Services", path: "/services" },

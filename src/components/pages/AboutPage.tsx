@@ -1,12 +1,14 @@
+import Link from "next/link";
 import SubHero from "./SubHero";
 import ScrubText from "@/components/motion/ScrubText";
 import RevealText from "@/components/motion/RevealText";
 import RollingNumber from "@/components/motion/RollingNumber";
 import Spotlight from "@/components/motion/Spotlight";
 import Reveal from "@/components/ui/Reveal";
+import FaqSection from "@/components/sections/FaqSection";
 import Process from "@/components/home/Process";
 import ClosingCta from "@/components/home/ClosingCta";
-import { facts } from "@/lib/content";
+import { facts, pageFaqs } from "@/lib/content";
 import styles from "./pages.module.css";
 
 const PRINCIPLES = [
@@ -33,9 +35,9 @@ export default function AboutPage() {
       <SubHero
         index="01"
         eyebrow="About Calcify"
-        label="We make useful things."
-        lines={["We make", <em key="em">useful things.</em>]}
-        intro="Calcify is a software studio for ambitious companies. Strategy, design and engineering under one roof — so the next version of your business actually gets built."
+        label="Software engineering in Colombo, built to scale."
+        lines={["Software engineering", <span key="2">in <em>Colombo,</em> built to scale.</span>]}
+        intro="Calcify International is a software engineering studio in Colombo, Sri Lanka, partnering with businesses locally and worldwide. Strategy, design and engineering sit under one senior team — taking on a small number of founding clients to build custom ERP, web, mobile, cloud and AI systems."
       />
 
       <section className={styles.statement} data-lattice="calm">
@@ -43,6 +45,7 @@ export default function AboutPage() {
           <span>02 / The short version</span>
           <span>Why we exist</span>
         </div>
+        <h2 className={styles.srOnlyHeading}>Why Calcify International exists</h2>
         <ScrubText
           className={styles.statementText}
           text="Software should feel less like a project and more like a *new capability* — something your team reaches for every day, and that keeps getting *better.*"
@@ -78,6 +81,7 @@ export default function AboutPage() {
           <span>04 / What you get</span>
           <span>On every engagement</span>
         </div>
+        <h2 className={styles.srOnlyHeading}>What you get on every Calcify engagement</h2>
         <dl className={styles.facts}>
           {facts.map((f, i) => (
             <Reveal key={f.label} delay={i * 80} className={styles.fact}>
@@ -92,10 +96,23 @@ export default function AboutPage() {
           <span className={styles.liveDot} aria-hidden="true" />
           We are taking on a small number of founding clients, with senior engineers on every project.
         </p>
+        <p className="mt-6">
+          <Link href="/services" className="text-link">
+            Explore all 9 engineering services <span aria-hidden="true">↗</span>
+          </Link>
+        </p>
       </section>
 
-      <Process index="05" />
-      <ClosingCta index="06" />
+      <FaqSection
+        index="05"
+        eyebrow="FAQ"
+        subtitle="Studio & team"
+        heading="About our"
+        accent="studio."
+        items={pageFaqs.about}
+      />
+      <Process index="06" />
+      <ClosingCta index="07" />
     </div>
   );
 }
