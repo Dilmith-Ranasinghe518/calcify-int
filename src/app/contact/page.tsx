@@ -1,6 +1,14 @@
 import ContactPage from "@/components/pages/ContactPage";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/site";
+import { contactSteps, pageFaqs } from "@/lib/content";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  howToSchema,
+  ORGANIZATION_ID,
+  pageMetadata,
+  webPageSchema,
+} from "@/lib/site";
 
 const title = "Discuss Your Software Project | Calcify International";
 const description =
@@ -11,7 +19,17 @@ export const metadata = pageMetadata("/contact", title, description);
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
-    webPageSchema("ContactPage", "/contact", title, description),
+    {
+      ...webPageSchema("ContactPage", "/contact", title, description),
+      mainEntity: { "@id": ORGANIZATION_ID },
+    },
+    howToSchema(
+      "/contact",
+      "How to start a software project with Calcify International",
+      "Three steps from sharing your brief to receiving a written scope, timeline and quote.",
+      contactSteps.map((s) => ({ name: s.title, text: s.body })),
+    ),
+    faqSchema("/contact", pageFaqs.contact),
     breadcrumbSchema([
       { name: "Home", path: "/" },
       { name: "Contact", path: "/contact" },

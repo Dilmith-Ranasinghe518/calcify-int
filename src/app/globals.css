@@ -455,7 +455,7 @@ body {
   place-items: center;
   background: var(--c-bg);
   clip-path: inset(0 0 0 0);
-  transition: clip-path 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+  transition: clip-path 0.5s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 .preloader[data-leaving="true"] {

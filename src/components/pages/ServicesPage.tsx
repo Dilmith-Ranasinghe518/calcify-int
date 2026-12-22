@@ -4,9 +4,10 @@ import RevealText from "@/components/motion/RevealText";
 import Spotlight from "@/components/motion/Spotlight";
 import Reveal from "@/components/ui/Reveal";
 import ServiceVisual, { type VisualKind } from "@/components/home/ServiceVisual";
+import FaqSection from "@/components/sections/FaqSection";
 import Process from "@/components/home/Process";
 import ClosingCta from "@/components/home/ClosingCta";
-import { services } from "@/lib/content";
+import { pageFaqs, services } from "@/lib/content";
 import styles from "./pages.module.css";
 
 const VISUAL: Record<string, VisualKind> = {
@@ -29,7 +30,7 @@ export default function ServicesPage() {
         eyebrow="Services"
         label="Software development services"
         lines={["Software ", <em key="em">development services</em>]}
-        intro="Nine disciplines, one senior team. We turn complex operations, bold products and new opportunities into systems that move the business forward."
+        intro="Calcify International provides nine software engineering disciplines from Colombo, Sri Lanka for clients locally and worldwide — spanning custom ERP, web and mobile apps, AI, cloud, cybersecurity, data analytics, QA and digital transformation."
         aside={
           <nav className={styles.jump} aria-label="Jump to a service">
             {services.map((s) => (
@@ -60,7 +61,7 @@ export default function ServicesPage() {
                   <span className={styles.cardIndex}>{String(i + 1).padStart(2, "0")}</span>
                   <h3>{s.title}</h3>
                   <p>{s.body}</p>
-                  <Link href={s.path} prefetch={false} className="text-link">
+                  <Link href={s.path} className="text-link">
                     Explore {s.title.toLowerCase()} <span aria-hidden="true">↗</span>
                   </Link>
                 </div>
@@ -73,8 +74,16 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <Process index="03" />
-      <ClosingCta index="04" />
+      <FaqSection
+        index="03"
+        eyebrow="FAQ"
+        subtitle="Scope & delivery"
+        heading="Service"
+        accent="questions."
+        items={pageFaqs.services}
+      />
+      <Process index="04" />
+      <ClosingCta index="05" />
     </div>
   );
 }

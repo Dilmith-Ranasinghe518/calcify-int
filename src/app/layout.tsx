@@ -51,6 +51,11 @@ export const metadata: Metadata = {
   creator: brand.name,
   publisher: brand.name,
   category: "technology",
+  alternates: {
+    types: {
+      "text/plain": `${SITE_URL}/llms.txt`,
+    },
+  },
   formatDetection: { telephone: false, email: false, address: false },
   robots: {
     index: true,

@@ -45,7 +45,7 @@ export default function Footer() {
           <div className="grid gap-10 sm:grid-cols-3">
             {footer.columns.map((column) => (
               <nav key={column.heading} aria-label={column.heading}>
-                <h2 className="eyebrow mb-5">{column.heading}</h2>
+                <p className="eyebrow mb-5">{column.heading}</p>
                 <ul className="space-y-3">
                   {column.links.map((link) => (
                     <li key={`${column.heading}-${link.label}`}>

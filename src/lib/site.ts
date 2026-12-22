@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { brand, services, socials } from "./content";
+import { brand, services, socials, type FaqItem } from "./content";
 
 /**
  * Canonical site origin, used by metadataBase, the sitemap, robots.txt and
@@ -13,9 +13,20 @@ export const SITE_URL = (
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const serviceId = (path: string) => `${SITE_URL}${path}#service`;
 
 export const SITE_DESCRIPTION =
-  "Calcify International is a software development company in Colombo, Sri Lanka, building custom ERP systems, AI solutions, web and mobile apps, and cloud platforms.";
+  "Calcify International is a Colombo, Sri Lanka software company engineering custom ERP, AI, web, mobile and cloud platforms for ambitious global teams.";
+
+export const AREA_SERVED = [
+  { "@type": "Country", name: "Sri Lanka" },
+  { "@type": "City", name: "Colombo" },
+  { "@type": "Country", name: "Australia" },
+  { "@type": "Country", name: "United Kingdom" },
+  { "@type": "Country", name: "United States" },
+  { "@type": "Place", name: "Asia-Pacific" },
+  { "@type": "Place", name: "Worldwide" },
+] as const;
 
 /**
  * GA4 measurement ID ("Calcify Int" web stream). It is public by design: it
@@ -33,12 +44,12 @@ export function jsonLd(data: object) {
   return { __html: JSON.stringify(data).replace(/</g, "\\u003c") };
 }
 
-/** Organization + WebSite, rendered once in the root layout for every page. */
+/** Organization + ProfessionalService + WebSite, rendered once in the root layout for every page. */
 export const siteSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "ProfessionalService"],
       "@id": ORGANIZATION_ID,
       name: brand.name,
       alternateName: brand.short,
@@ -51,9 +62,10 @@ export const siteSchema = {
       address: {
         "@type": "PostalAddress",
         addressLocality: "Colombo",
+        addressRegion: "Western Province",
         addressCountry: "LK",
       },
-      areaServed: "Worldwide",
+      areaServed: AREA_SERVED,
       sameAs: socials.map(({ href }) => href),
       contactPoint: {
         "@type": "ContactPoint",
@@ -61,9 +73,23 @@ export const siteSchema = {
         email: brand.email,
         telephone: brand.phone,
         url: `${SITE_URL}/contact`,
+        areaServed: "Worldwide",
         availableLanguage: ["English"],
       },
       knowsAbout: services.map(({ title }) => title),
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Software Engineering & AI Services",
+        itemListElement: services.map(({ path, title }) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            "@id": serviceId(path),
+            name: title,
+            url: `${SITE_URL}${path}`,
+          },
+        })),
+      },
     },
     {
       "@type": "WebSite",
@@ -103,16 +129,60 @@ export function webPageSchema(type: string, path: string, name: string, descript
     inLanguage: "en",
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": ORGANIZATION_ID },
+    primaryImageOfPage: { "@type": "ImageObject", url: `${SITE_URL}/opengraph-image` },
   };
 }
 
-export function pageMetadata(path: string, title: string, description: string): Metadata {
+export function faqSchema(path: string, items: FaqItem[]) {
+  const url = new URL(path, SITE_URL).href;
+  return {
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    url,
+    isPartOf: { "@id": `${url}#webpage` },
+    about: { "@id": ORGANIZATION_ID },
+    mainEntity: items.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: answer,
+      },
+    })),
+  };
+}
+
+export type HowToStepInput = { name: string; text: string; time?: string };
+
+export function howToSchema(path: string, name: string, description: string, steps: HowToStepInput[]) {
+  const url = new URL(path, SITE_URL).href;
+  return {
+    "@type": "HowTo",
+    "@id": `${url}#howto`,
+    name,
+    description,
+    provider: { "@id": ORGANIZATION_ID },
+    step: steps.map((s, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: s.name,
+      text: s.time ? `${s.time}: ${s.text}` : s.text,
+    })),
+  };
+}
+
+export function pageMetadata(
+  path: string,
+  title: string,
+  description: string,
+  imageOverride?: { url: string; alt: string },
+): Metadata {
   const url = new URL(path, SITE_URL).href;
   const image = {
-    url: `${SITE_URL}/opengraph-image`,
+    url: imageOverride?.url ?? `${SITE_URL}/opengraph-image`,
     width: 1200,
     height: 630,
-    alt: "Calcify International — Engineering software, AI and cloud at scale",
+    alt: imageOverride?.alt ?? "Calcify International — Engineering software, AI and cloud at scale",
   };
 
   return {
@@ -126,6 +196,7 @@ export function pageMetadata(path: string, title: string, description: string): 
       siteName: brand.name,
       type: "website",
       locale: "en_US",
+      alternateLocale: ["en_GB", "en_LK"],
       images: [image],
     },
     twitter: { card: "summary_large_image", title, description, images: [image] },

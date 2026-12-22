@@ -13,6 +13,10 @@ export default function Manifesto() {
         <span>People × process × product</span>
       </div>
 
+      <h2 className="sr-only">
+        Calcify International — software development company in Colombo, Sri Lanka
+      </h2>
+
       <ScrubText
         className={styles.statement}
         text="We turn hard problems into *useful software.* Strategy, design and engineering under one roof — for companies that need their technology to *work harder* than they do."
@@ -20,8 +24,9 @@ export default function Manifesto() {
 
       <div className={styles.foot}>
         <p>
-          ERP platforms, customer apps and AI systems — designed, built and supported by one senior team, from the
-          first workshop to long after launch.
+          Calcify International is a software development company in Colombo, Sri Lanka, serving businesses locally and
+          worldwide. We design, engineer and support custom ERP platforms, web and mobile apps, cloud infrastructure and
+          AI systems with one senior team from the first workshop to long after launch.
         </p>
         <Link href="/about" className="text-link">
           More about Calcify <span aria-hidden="true">↗</span>

@@ -212,8 +212,9 @@
   .hero {
     padding: 7rem 1.25rem 1.5rem;
   }
-  .metaRight {
-    display: none;
+  .meta {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
   }
   .title {
     margin: 12vh 0 6vh;

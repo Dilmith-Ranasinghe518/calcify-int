@@ -71,8 +71,14 @@ function Address({ text }: { text: string }) {
 export default function BuildSequence() {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
   const [stage, setStage] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- keep all stage copy visible in SSR HTML
+    setMounted(true);
+  }, []);
 
   const seg = (i: number) => [i / N, (i + 1) / N];
   const blueprintP = useTransform(scrollYProgress, seg(0), [0, 1]);
@@ -101,7 +107,7 @@ export default function BuildSequence() {
               <br />
               to <em>live system.</em>
             </h2>
-            <ol className={styles.steps}>
+            <ol className={styles.steps} data-interactive={mounted && !reduced}>
               {STAGES.map((s, i) => (
                 <li key={s.key} data-active={i === current} data-done={i < current}>
                   <span className={styles.stepNum}>0{i + 1}</span>
@@ -115,7 +121,7 @@ export default function BuildSequence() {
             </ol>
           </div>
 
-          <div className={styles.window} data-stage={STAGES[current].key}>
+          <div className={styles.window} data-stage={STAGES[current].key} aria-hidden="true" data-nosnippet="">
             <div className={styles.chrome}>
               <span className={styles.dots} aria-hidden="true">
                 <i />
