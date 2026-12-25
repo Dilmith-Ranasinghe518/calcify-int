@@ -7,7 +7,10 @@ const title = "Software Development Services | Calcify International";
 const description =
   "Explore custom ERP, web and mobile development, AI, cloud, cybersecurity, data analytics, QA and digital transformation services from Calcify International.";
 
-export const metadata = pageMetadata("/services", title, description);
+export const metadata = pageMetadata("/services", title, description, {
+  url: `${SITE_URL}/services/opengraph-image`,
+  alt: "Software Development Services — Calcify International",
+});
 
 const schema = {
   "@context": "https://schema.org",

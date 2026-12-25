@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { startTransition, useActionState, useState, type FormEvent } from "react";
+import { startTransition, useActionState, useEffect, useState, type FormEvent } from "react";
 import SubHero from "./SubHero";
 import { sendEnquiry } from "@/app/contact/actions";
 import Magnetic from "@/components/motion/Magnetic";
@@ -31,6 +31,14 @@ export default function ContactPage() {
   const [budget, setBudget] = useState<string | null>(null);
   const [state, action, pending] = useActionState<EnquiryState, FormData>(sendEnquiry, { status: "idle" });
   const errors = state.status === "invalid" ? state.errors : {};
+
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("interest");
+    if (requested && INTERESTS.includes(requested)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- prefill chip from client query string
+      setInterests((prev) => (prev.includes(requested) ? prev : [...prev, requested]));
+    }
+  }, []);
 
   const toggle = (v: string) => setInterests((list) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]));
 

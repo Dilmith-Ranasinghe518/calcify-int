@@ -10,6 +10,7 @@ import {
   type Service,
 } from "./content";
 import { BUDGETS } from "./enquiry";
+import { GUIDES, getGuideBySlug, type Guide } from "./guides";
 import { SITE_DESCRIPTION, SITE_URL } from "./site";
 
 const abs = (path: string) => new URL(path, SITE_URL).href;
@@ -70,10 +71,15 @@ export function buildLlmsTxt(): string {
 ## Core Pages
 - [Home](${abs("/")}) ([Markdown](${mdUrl("/")})) — Overview of engineering studio, delivery workflow, concept platforms and FAQs
 - [Services](${abs("/services")}) ([Markdown](${mdUrl("/services")})) — All 9 engineering disciplines under one roof
+- [Engineering Guides](${abs("/guides")}) ([Markdown](${mdUrl("/guides")})) — Architecture and delivery guides
+- [Australia Delivery](${abs("/regions/australia")}) ([Markdown](${mdUrl("/regions/australia")})) — Colombo engineering with daily AEST/AWST overlap and Australian cloud/Privacy Act alignment
 - [About](${abs("/about")}) ([Markdown](${mdUrl("/about")})) — Studio principles, zero-handoff team model and engagement facts
 - [Contact](${abs("/contact")}) ([Markdown](${mdUrl("/contact")})) — Project brief process, direct email/phone/WhatsApp and enquiry form
 - [Privacy Policy](${abs("/privacy")}) ([Markdown](${mdUrl("/privacy")})) — Data protection practices (Sri Lanka PDPA, GDPR, Australian Privacy Act)
 - [Full Context (llms-full.txt)](${abs("/llms-full.txt")}) — Complete plain-Markdown site reference
+
+## Engineering Guides
+${GUIDES.map((g) => `- [${g.title}](${abs(`/guides/${g.slug}`)}) ([Markdown](${mdUrl(`/guides/${g.slug}`)})): ${g.tldr}`).join("\n")}
 
 ## Services
 ${services
@@ -116,6 +122,28 @@ ${formatFaqs(pageFaqs.home)}
 ---
 
 ${services.map(formatServiceMarkdown).join("\n---\n\n")}
+
+---
+
+${GUIDES.map(formatGuideMarkdown).join("\n---\n\n")}
+`;
+}
+
+function formatGuideMarkdown(guide: Guide) {
+  return `# ${guide.title} — ${brand.name}
+
+> ${guide.tldr}
+
+- Canonical URL: ${abs(`/guides/${guide.slug}`)}
+- Category: ${guide.category}
+- Related Service: ${guide.serviceTitle} (${abs(guide.servicePath)})
+
+${guide.sections
+  .map(
+    (s) =>
+      `## ${s.heading}\n${s.paragraphs.join("\n\n")}${s.bullets ? `\n\n${s.bullets.map((b) => `- ${b}`).join("\n")}` : ""}`,
+  )
+  .join("\n\n")}
 `;
 }
 
@@ -215,14 +243,44 @@ Calcify International is a software development company based in Colombo, Sri La
   const service = services.find((s) => s.path === path);
   if (service) return formatServiceMarkdown(service);
 
+  if (path === "/guides") {
+    return `# Engineering Guides — ${brand.name}
+
+> Architecture and delivery guides from ${brand.location} for businesses in Sri Lanka, Australia and worldwide.
+
+- Canonical URL: ${abs("/guides")}
+
+${GUIDES.map((g) => `## ${g.title}\n${g.tldr}\n\nRead guide: ${abs(`/guides/${g.slug}`)}`).join("\n\n")}
+`;
+  }
+
+  if (path.startsWith("/guides/")) {
+    const guide = getGuideBySlug(path.slice("/guides/".length));
+    if (guide) return formatGuideMarkdown(guide);
+  }
+
+  if (path === "/regions/australia") {
+    return `# Software Engineering for Australian Teams — ${brand.name}
+
+> Senior custom ERP, web, mobile, AI and cloud engineering from ${brand.location} (${brand.timezone}) with daily AEST/AWST overlap, 14-day demoed sprints and Australian Privacy Act alignment.
+
+- Canonical URL: ${abs("/regions/australia")}
+- Cloud Regions: AWS Sydney (ap-southeast-2), Azure Australia East, Google Cloud Australia
+- Contact: ${brand.email} · ${brand.phone} · ${abs("/contact")}
+`;
+  }
+
   return null;
 }
 
 export const MARKDOWN_STATIC_SLUGS: string[][] = [
   [],
   ["services"],
+  ["guides"],
+  ["regions", "australia"],
   ["about"],
   ["contact"],
   ["privacy"],
   ...services.map((s) => s.path.slice(1).split("/")),
+  ...GUIDES.map((g) => ["guides", g.slug]),
 ];

@@ -1,13 +1,16 @@
 import AboutPage from "@/components/pages/AboutPage";
 import JsonLd from "@/components/JsonLd";
 import { pageFaqs, processSteps } from "@/lib/content";
-import { breadcrumbSchema, faqSchema, howToSchema, pageMetadata, webPageSchema } from "@/lib/site";
+import { breadcrumbSchema, faqSchema, howToSchema, pageMetadata, SITE_URL, webPageSchema } from "@/lib/site";
 
 const title = "About Calcify International | Colombo Software Studio";
 const description =
   "Meet Calcify International, a Colombo software studio bringing product strategy, design and engineering together for businesses in Sri Lanka and worldwide.";
 
-export const metadata = pageMetadata("/about", title, description);
+export const metadata = pageMetadata("/about", title, description, {
+  url: `${SITE_URL}/about/opengraph-image`,
+  alt: "About Calcify International — Colombo Software Studio",
+});
 
 const schema = {
   "@context": "https://schema.org",

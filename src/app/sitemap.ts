@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { services } from "@/lib/content";
+import { GUIDES } from "@/lib/guides";
 import { SITE_URL } from "@/lib/site";
 
 type Entry = { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" };
@@ -17,6 +18,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1, changeFrequency: "weekly" },
     { path: "/services", priority: 0.9, changeFrequency: "monthly" },
     ...services.map(({ path }) => ({ path, priority: 0.8, changeFrequency: "monthly" as const })),
+    { path: "/guides", priority: 0.85, changeFrequency: "monthly" },
+    ...GUIDES.map(({ slug }) => ({
+      path: `/guides/${slug}`,
+      priority: 0.8,
+      changeFrequency: "monthly" as const,
+    })),
+    { path: "/regions/australia", priority: 0.85, changeFrequency: "monthly" },
     { path: "/about", priority: 0.6, changeFrequency: "yearly" },
     { path: "/contact", priority: 0.7, changeFrequency: "yearly" },
     { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },

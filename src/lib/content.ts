@@ -131,6 +131,7 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "erp",
+    seoName: "ERP Systems",
     path: "/services/erp-development",
     title: "ERP System Development",
     body: "End-to-end enterprise resource planning tailored to complex business workflows. We streamline operations, finance, HR and supply chain with custom ERP platforms designed around how your organisation actually works.",
@@ -360,6 +361,7 @@ export const services: Service[] = [
   },
   {
     slug: "mobile",
+    seoName: "Mobile Apps",
     path: "/services/mobile-app-development",
     title: "Mobile App Development",
     body: "Native and cross-platform apps for iOS and Android. From consumer apps to enterprise mobility, designed to be fast, intuitive and used every day.",
@@ -730,7 +732,7 @@ export const services: Service[] = [
   },
   {
     slug: "qa",
-    seoName: "Software QA & Testing",
+    seoName: "Software QA",
     path: "/services/software-qa-testing",
     title: "Software QA and Testing Services",
     body: "Automated, performance and security testing with CI/CD quality gates, so every release ships with confidence.",
@@ -957,12 +959,10 @@ export const footer = {
       })),
     },
     {
-      /**
-       * Blog and Documentation have no destination yet —
-       * they are omitted rather than shipped as 404s.
-       */
       heading: "Explore",
       links: [
+        { label: "Engineering Guides", href: "/guides" },
+        { label: "Australia Delivery", href: "/regions/australia" },
         { label: "What we build", href: "/#work" },
         { label: "How we build", href: "/#build" },
         { label: "Process", href: "/#process" },

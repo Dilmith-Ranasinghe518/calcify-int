@@ -7,6 +7,7 @@ import {
   howToSchema,
   ORGANIZATION_ID,
   pageMetadata,
+  SITE_URL,
   webPageSchema,
 } from "@/lib/site";
 
@@ -14,7 +15,10 @@ const title = "Discuss Your Software Project | Calcify International";
 const description =
   "Contact Calcify International in Colombo to discuss your software project. Share your requirements for an ERP, AI, web, mobile or cloud project with our team.";
 
-export const metadata = pageMetadata("/contact", title, description);
+export const metadata = pageMetadata("/contact", title, description, {
+  url: `${SITE_URL}/contact/opengraph-image`,
+  alt: "Discuss Your Software Project — Calcify International",
+});
 
 const schema = {
   "@context": "https://schema.org",

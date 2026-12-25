@@ -51,6 +51,8 @@ export default async function ServicePage({ params }: Props) {
   ];
   const url = `${SITE_URL}${service.path}`;
   const title = serviceTitle(service);
+  const interest = service.title.replace(" Development", "").replace(" Services", "");
+  const contactHref = `/contact?interest=${encodeURIComponent(interest)}`;
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -100,7 +102,7 @@ export default async function ServicePage({ params }: Props) {
         <h1 className={styles.detailTitle}>{service.title}</h1>
         <p className={styles.detailLead}>{service.summary}</p>
         <p>{service.body}</p>
-        <Link href="/contact" className="btn btn-primary">
+        <Link href={contactHref} rel="nofollow" className="btn btn-primary">
           Discuss your project <span aria-hidden="true">↗</span>
         </Link>
       </header>
@@ -186,7 +188,7 @@ export default async function ServicePage({ params }: Props) {
               Lanka and worldwide in 14-day sprints.
             </p>
           </div>
-          <Link href="/contact" className="btn btn-primary btn-lg">
+          <Link href={contactHref} rel="nofollow" className="btn btn-primary btn-lg">
             Request a scope & quote <span aria-hidden="true">↗</span>
           </Link>
         </div>
