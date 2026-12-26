@@ -29,7 +29,7 @@ function Card({ item, index, progress }: { item: (typeof work)[number]; index: n
       </div>
       <div className={styles.body}>
         <h3>
-          <Link href={item.servicePath} className={styles.cardTitleLink}>
+          <Link href={`/work/${item.slug}`} className={styles.cardTitleLink}>
             {item.title}
           </Link>
         </h3>

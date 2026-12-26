@@ -49,7 +49,12 @@ export default async function GuideDetailPage({ params }: Props) {
 
   const interest = guide.serviceTitle.replace(" Development", "").replace(" Services", "");
   const contactHref = `/contact?interest=${encodeURIComponent(interest)}`;
-  const otherGuides = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 2);
+  // Related first: same service or category, then the newest of the rest.
+  const otherGuides = GUIDES.filter((g) => g.slug !== guide.slug)
+    .map((g, i) => ({ g, i, score: (g.servicePath === guide.servicePath ? 2 : 0) + (g.category === guide.category ? 1 : 0) }))
+    .sort((a, b) => b.score - a.score || b.i - a.i)
+    .slice(0, 3)
+    .map(({ g }) => g);
 
   const schema = {
     "@context": "https://schema.org",

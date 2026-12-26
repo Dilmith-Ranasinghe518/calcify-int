@@ -13,6 +13,7 @@ import Lattice from "@/components/Lattice";
 import JsonLd from "@/components/JsonLd";
 import MotionProvider from "@/components/motion/MotionProvider";
 import CookieBanner from "@/components/ui/CookieBanner";
+import ContactClickTracker from "@/components/ContactClickTracker";
 import { CONSENT_DEFAULT_SCRIPT } from "@/lib/consent";
 import { THEME_COLORS, THEME_SCRIPT } from "@/lib/theme";
 import { brand } from "@/lib/content";
@@ -131,6 +132,7 @@ export default function RootLayout({
           <Footer />
         </div>
         {GA_MEASUREMENT_ID && <CookieBanner />}
+        {GA_MEASUREMENT_ID && <ContactClickTracker />}
         </MotionProvider>
       </body>
       {/* GA4 loads after hydration; page views on client navigation are
