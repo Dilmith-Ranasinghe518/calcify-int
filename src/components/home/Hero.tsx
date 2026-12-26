@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import RevealText from "@/components/motion/RevealText";
 import Magnetic from "@/components/motion/Magnetic";
@@ -39,8 +39,8 @@ export default function Hero() {
     <section ref={ref} className={styles.hero} data-lattice="drift">
       <div aria-hidden="true" className={styles.vignette} />
 
-      <motion.div className={styles.inner} style={{ y, opacity }}>
-        <motion.div
+      <m.div className={styles.inner} style={{ y, opacity }}>
+        <m.div
           className={styles.meta}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -52,19 +52,19 @@ export default function Hero() {
           <span className={styles.metaRight}>
             Colombo <LocalTime /> · Worldwide
           </span>
-        </motion.div>
+        </m.div>
 
         <h1 className={styles.title}>
           <RevealText as="span" onMount delay={0.15} lines={["Engineering"]} />
           <span className={styles.cycleRow}>
-            <motion.span
+            <m.span
               className={styles.cycleBracket}
               initial={false}
               animate={{ opacity: 1 }}
             >
               <CyclingWord words={WORDS} className={styles.cycle} />
               <span className={styles.caret} aria-hidden="true" />
-            </motion.span>
+            </m.span>
           </span>
           <RevealText as="span" onMount delay={0.3} lines={["at scale."]} />
         </h1>
@@ -74,7 +74,7 @@ export default function Hero() {
             Custom software, ERP platforms, customer apps and AI engineered in Colombo, Sri Lanka for ambitious teams
             worldwide.
           </p>
-          <motion.div
+          <m.div
             className={styles.actions}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -88,10 +88,10 @@ export default function Hero() {
             <Link href="/#work" className="btn btn-ghost">
               See the work
             </Link>
-          </motion.div>
+          </m.div>
         </div>
 
-        <motion.div
+        <m.div
           className={styles.foot}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -107,8 +107,8 @@ export default function Hero() {
               </li>
             ))}
           </ul>
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     </section>
   );
 }

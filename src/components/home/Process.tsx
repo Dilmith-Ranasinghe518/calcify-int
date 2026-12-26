@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, m, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import { useRef, useState } from "react";
 import RevealText from "@/components/motion/RevealText";
 import { processSteps } from "@/lib/content";
@@ -35,7 +35,7 @@ export default function Process({ index = "05" }: { index?: string }) {
             <RevealText className={styles.title} label="Good work has a rhythm." lines={["Good work", <span key="2">has a <em>rhythm.</em></span>]} />
             <div className={styles.counter} aria-hidden="true">
               <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span
+                <m.span
                   key={active}
                   initial={{ y: "100%", opacity: 0 }}
                   animate={{ y: "0%", opacity: 1 }}
@@ -43,7 +43,7 @@ export default function Process({ index = "05" }: { index?: string }) {
                   transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 >
                   0{active + 1}
-                </motion.span>
+                </m.span>
               </AnimatePresence>
               <small>/ 0{processSteps.length}</small>
             </div>
@@ -55,7 +55,7 @@ export default function Process({ index = "05" }: { index?: string }) {
 
         <div className={styles.list}>
           <span className={styles.spine} aria-hidden="true">
-            <motion.i style={{ scaleY: line }} />
+            <m.i style={{ scaleY: line }} />
           </span>
           <ol ref={listRef}>
             {processSteps.map((s, i) => (

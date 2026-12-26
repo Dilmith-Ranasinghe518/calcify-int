@@ -131,7 +131,7 @@
 }
 
 .time {
-  font: 500 0.7rem/1 var(--font-mono);
+  font: 500 0.75rem/1 var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--c-accent-2);

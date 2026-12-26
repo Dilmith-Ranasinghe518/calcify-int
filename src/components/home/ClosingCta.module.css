@@ -60,7 +60,7 @@
 }
 
 .details dt {
-  font: 500 0.68rem/1 var(--font-mono);
+  font: 500 0.75rem/1 var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--c-subtle);
@@ -154,6 +154,7 @@
 .shellForm input {
   flex: 1;
   min-width: 0;
+  min-height: 24px; /* WCAG 2.5.8 target size */
   padding: 0;
   border: 0;
   outline: 0;
@@ -180,6 +181,6 @@
   }
   .shellOut {
     height: 240px;
-    font-size: 11.5px;
+    font-size: 12px;
   }
 }

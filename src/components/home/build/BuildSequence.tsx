@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { m, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import Blueprint from "./Blueprint";
 import CodeEditor from "./CodeEditor";
@@ -41,7 +41,7 @@ const N = STAGES.length;
 
 function StepBar({ progress, index }: { progress: MotionValue<number>; index: number }) {
   const scaleX = useTransform(progress, [index / N, (index + 1) / N], [0, 1]);
-  return <motion.i className={styles.stepBar} style={{ scaleX }} />;
+  return <m.i className={styles.stepBar} style={{ scaleX }} />;
 }
 
 /** Address-bar text that decodes itself whenever the stage changes. */

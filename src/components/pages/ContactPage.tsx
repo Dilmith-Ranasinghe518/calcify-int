@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { startTransition, useActionState, useEffect, useState, type FormEvent } from "react";
 import SubHero from "./SubHero";
 import { sendEnquiry } from "@/app/contact/actions";
@@ -128,7 +128,7 @@ export default function ContactPage() {
         </div>
 
         {state.status === "sent" ? (
-          <motion.div
+          <m.div
             className={`${styles.form} ${styles.success}`}
             role="status"
             initial={{ opacity: 0, y: 16 }}
@@ -152,7 +152,7 @@ export default function ContactPage() {
             <p>
               Need us sooner? You can <DirectContact />.
             </p>
-          </motion.div>
+          </m.div>
         ) : (
           <form className={styles.form} action={action} onSubmit={submit}>
             {/* Honeypot: hidden from people, irresistible to bots. */}
@@ -248,7 +248,7 @@ export default function ContactPage() {
 
             <AnimatePresence>
               {(state.status === "failed" || state.status === "limited" || state.status === "unverified") && (
-                <motion.p
+                <m.p
                   className={styles.alert}
                   role="alert"
                   initial={{ opacity: 0, y: 10 }}
@@ -261,7 +261,7 @@ export default function ContactPage() {
                       ? "We couldn't confirm this message was sent by a person. Please try again, or turn off any blocker for this page. "
                       : "That's a few messages in a short time, so please try again later. "}
                   You can also <DirectContact />.
-                </motion.p>
+                </m.p>
               )}
             </AnimatePresence>
           </form>

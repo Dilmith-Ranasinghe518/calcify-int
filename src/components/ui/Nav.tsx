@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -68,7 +68,7 @@ export default function Nav() {
             {nav.links.map((link) => (
               <li key={link.href} className="relative" onPointerEnter={() => setHovered(link.href)}>
                 {hovered === link.href && (
-                  <motion.span
+                  <m.span
                     layoutId="nav-hover"
                     className="studio-nav-hover"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
@@ -112,7 +112,7 @@ export default function Nav() {
       {/* Mobile sheet */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <m.div
             id="mobile-menu"
             className="mobile-sheet lg:hidden"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
@@ -122,7 +122,7 @@ export default function Nav() {
           >
             <ul>
               {nav.links.map((link, i) => (
-                <motion.li
+                <m.li
                   key={link.href}
                   initial={{ y: 40, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
@@ -132,7 +132,7 @@ export default function Nav() {
                     <span>0{i + 1}</span>
                     {link.label}
                   </Link>
-                </motion.li>
+                </m.li>
               ))}
             </ul>
             <div className="mobile-sheet-foot">
@@ -141,7 +141,7 @@ export default function Nav() {
               </Link>
               <a href={`mailto:${brand.email}`}>{brand.email}</a>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

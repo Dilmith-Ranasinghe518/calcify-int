@@ -22,10 +22,12 @@ function parse(text: string): Word[] {
   });
 }
 
-const FLOOR = 0.16;
+// Unlit words sit at ~3.5:1 — readable (WCAG AA for large text) even if the
+// visitor stops scrolling mid-statement; lit words still clearly lead.
+const FLOOR = 0.4;
 
 /**
- * Scroll-scrubbed reading: each word brightens from 16% to full as the
+ * Scroll-scrubbed reading: each word brightens from 40% to full as the
  * paragraph travels up the viewport, so the copy is "read in" by the scroll.
  * Words are real text the whole time; reduced motion renders it fully lit.
  */

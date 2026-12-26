@@ -21,7 +21,7 @@ image, video or logo files in the repository.
 | `--c-bg` | `#08080a` | page |
 | `--c-surface` / `--c-surface-2` | `#0f0f12` / `#16161a` | cards, panels |
 | `--c-line` / `--c-line-2` | `#222227` / `#2f2f36` | hairlines |
-| `--c-ink` / `--c-muted` / `--c-subtle` | `#f2f1ec` / `#9a9aa2` / `#66666e` | text |
+| `--c-ink` / `--c-muted` / `--c-subtle` | `#f2f1ec` / `#9a9aa2` / `#7e7e86` | text |
 | `--c-accent` (`--accent-rgb`) | `#d4ff3f` | the one accent: CTAs, emphasis, live state |
 | `--c-accent-2` (`--accent-2-rgb`) | `#b9a8ff` | secondary detail, data |
 | `--c-amber` | `#ffb454` | warnings in demo UIs |

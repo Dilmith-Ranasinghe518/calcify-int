@@ -74,7 +74,12 @@ export default function Lattice() {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Low-power devices and data-saver users get the same single still frame
+    // as reduced motion: the network stays as a backdrop, but it never runs
+    // a per-frame loop that competes with scrolling on a weak CPU.
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const lowPower = Boolean(connection?.saveData) || (navigator.hardwareConcurrency ?? 8) <= 4;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches || lowPower;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const ACCENT = rgbToken("--accent-rgb", "212 255 63");
     const ACCENT2 = rgbToken("--accent-2-rgb", "185 168 255");

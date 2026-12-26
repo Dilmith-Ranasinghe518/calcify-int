@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { SCREEN } from "./layout";
 import styles from "./build.module.css";
@@ -210,7 +210,7 @@ export default function LiveDashboard({ active, still = false }: { active: boole
           <ul>
             <AnimatePresence initial={false}>
               {events.map((e) => (
-                <motion.li
+                <m.li
                   key={e.id}
                   layout={!still}
                   initial={{ opacity: 0, x: -14 }}
@@ -227,7 +227,7 @@ export default function LiveDashboard({ active, still = false }: { active: boole
                   ) : (
                     <b className={styles.skel} style={{ width: "90%" }} />
                   )}
-                </motion.li>
+                </m.li>
               ))}
             </AnimatePresence>
           </ul>

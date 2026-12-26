@@ -11,6 +11,7 @@ import ScrollProgress from "@/components/motion/ScrollProgress";
 import Cursor from "@/components/motion/Cursor";
 import Lattice from "@/components/Lattice";
 import JsonLd from "@/components/JsonLd";
+import MotionProvider from "@/components/motion/MotionProvider";
 import CookieBanner from "@/components/ui/CookieBanner";
 import { CONSENT_DEFAULT_SCRIPT } from "@/lib/consent";
 import { brand } from "@/lib/content";
@@ -102,6 +103,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-void text-ink font-sans">
         <JsonLd data={siteSchema} />
+        <MotionProvider>
         {/* Overlay, not a gate — the page renders beneath it regardless. */}
         <Preloader />
         <SmoothScroll />
@@ -120,6 +122,7 @@ export default function RootLayout({
           <Footer />
         </div>
         {GA_MEASUREMENT_ID && <CookieBanner />}
+        </MotionProvider>
       </body>
       {/* GA4 loads after hydration; page views on client navigation are
           tracked by GA4 enhanced measurement (browser history events). */}

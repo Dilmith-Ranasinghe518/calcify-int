@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import {
-  motion,
+  m,
   useMotionValueEvent,
   useScroll,
   useSpring,
@@ -21,9 +21,9 @@ function Card({ item, index, progress }: { item: (typeof work)[number]; index: n
   return (
     <article className={styles.card}>
       <div className={styles.media}>
-        <motion.div className={styles.mediaInner} style={{ x: shift }}>
+        <m.div className={styles.mediaInner} style={{ x: shift }}>
           <ConceptVisual kind={item.visual} />
-        </motion.div>
+        </m.div>
         <span className={styles.tag}>{item.category}</span>
         <span className={styles.num}>Concept 0{index + 1}</span>
       </div>
@@ -88,7 +88,7 @@ export default function WorkRail() {
       style={reduced ? undefined : { height: `calc(100svh + ${distance}px)` }}
     >
       <div className={styles.sticky}>
-        <motion.div ref={trackRef} className={styles.track} style={reduced ? undefined : { x }}>
+        <m.div ref={trackRef} className={styles.track} style={reduced ? undefined : { x }}>
           <div className={styles.intro}>
             <span className={styles.kicker}>04 / What we build</span>
             <h2>
@@ -116,7 +116,7 @@ export default function WorkRail() {
               Start a project <span aria-hidden="true">↗</span>
             </Link>
           </div>
-        </motion.div>
+        </m.div>
 
         {!reduced && (
           <div className={styles.progress} aria-hidden="true">
@@ -124,7 +124,7 @@ export default function WorkRail() {
               0{active + 1} <small>/ 0{work.length}</small>
             </span>
             <span className={styles.rail}>
-              <motion.i style={{ scaleX: smooth }} />
+              <m.i style={{ scaleX: smooth }} />
             </span>
             <span className={styles.label}>{work[active].title}</span>
           </div>

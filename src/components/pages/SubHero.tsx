@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 import { useRef, type ReactNode } from "react";
 import RevealText from "@/components/motion/RevealText";
 import styles from "./pages.module.css";
@@ -30,7 +30,7 @@ export default function SubHero({
   return (
     <section ref={ref} className={styles.hero} data-lattice="drift">
       <div aria-hidden="true" className={styles.heroFade} />
-      <motion.div className={styles.heroInner} style={{ y, opacity }}>
+      <m.div className={styles.heroInner} style={{ y, opacity }}>
         <div className="section-topline">
           <span>
             {index} / {eyebrow}
@@ -39,16 +39,16 @@ export default function SubHero({
         </div>
         <RevealText as="h1" onMount delay={0.1} className={styles.heroTitle} label={label} lines={lines} />
         <div className={styles.heroBottom}>
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
           >
             {intro}
-          </motion.p>
+          </m.p>
           {aside}
         </div>
-      </motion.div>
+      </m.div>
     </section>
   );
 }

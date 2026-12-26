@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useEffect, useState, type ReactNode } from "react";
 import Wordmark from "@/components/ui/Wordmark";
 
@@ -24,25 +24,25 @@ export default function Template({ children }: { children: ReactNode }) {
   return (
     <>
       {!initial && (
-        <motion.div
+        <m.div
           aria-hidden="true"
           className="route-curtain"
           initial={{ y: "0%" }}
           animate={{ y: "-100%" }}
           transition={{ duration: 0.35, ease: EASE, delay: 0.05 }}
         >
-          <motion.div initial={{ opacity: 1 }} animate={{ opacity: 0 }} transition={{ duration: 0.2, delay: 0.05 }}>
+          <m.div initial={{ opacity: 1 }} animate={{ opacity: 0 }} transition={{ duration: 0.2, delay: 0.05 }}>
             <Wordmark size="xl" sub={false} />
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
-      <motion.div
+      <m.div
         initial={initial ? false : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1], delay: 0.08 }}
       >
         {children}
-      </motion.div>
+      </m.div>
     </>
   );
 }

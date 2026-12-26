@@ -73,7 +73,7 @@ export function CyclingWord({
   );
 }
 
-/** Text that decodes itself whenever its link or button is hovered or focused. */
+/** Text that decodes itself whenever its link or button is hovered or focused. Accessible name stays the plain text. */
 export function HoverScramble({ text, className = "" }: { text: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
 
@@ -106,9 +106,15 @@ export function HoverScramble({ text, className = "" }: { text: string; classNam
     };
   }, [text]);
 
+  // The animated copy is hidden from assistive tech: a screen reader announces
+  // a link the moment it gains focus, which is exactly when the glyphs are
+  // random. The real label sits beside it, visually hidden.
   return (
-    <span ref={ref} className={`relative inline-block ${className}`}>
-      {text}
-    </span>
+    <>
+      <span className="sr-only">{text}</span>
+      <span ref={ref} aria-hidden="true" className={`relative inline-block ${className}`}>
+        {text}
+      </span>
+    </>
   );
 }

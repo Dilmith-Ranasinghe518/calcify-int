@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useEffect, useState, type ReactNode } from "react";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
@@ -37,7 +37,7 @@ export default function RevealText({
     setMounted(true);
   }, []);
 
-  const MotionTag = motion[as];
+  const MotionTag = m[as];
   // Never clip `onMount` hero titles during initial paint (protects LCP).
   const animateInView = mounted && !reduced && !onMount;
 
@@ -49,7 +49,7 @@ export default function RevealText({
     <MotionTag className={className} aria-label={label} {...trigger}>
       {lines.map((line, i) => (
         <span key={i} className="reveal-line">
-          <motion.span
+          <m.span
             className="reveal-line-inner"
             variants={
               animateInView
@@ -65,7 +65,7 @@ export default function RevealText({
             }
           >
             {line}
-          </motion.span>
+          </m.span>
         </span>
       ))}
     </MotionTag>

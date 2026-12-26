@@ -37,7 +37,7 @@
   --c-line-2: #2f2f36;
   --c-ink: #f2f1ec;
   --c-muted: #9a9aa2;
-  --c-subtle: #66666e;
+  --c-subtle: #7e7e86; /* 4.97:1 on --c-bg, 4.75:1 on --c-surface (WCAG AA) */
   --c-accent: #d4ff3f;
   --c-accent-2: #b9a8ff;
   --c-amber: #ffb454;
@@ -138,7 +138,7 @@ body {
 }
 
 .eyebrow {
-  font: 500 0.7rem/1.2 var(--font-mono);
+  font: 500 0.75rem/1.2 var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--c-muted);
@@ -157,7 +157,7 @@ body {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  font: 500 0.68rem/1.2 var(--font-mono);
+  font: 500 0.75rem/1.2 var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--c-subtle);
@@ -266,11 +266,13 @@ body {
   padding-bottom: 0.6rem;
   border-bottom: 1px solid var(--c-line-2);
   font-size: 0.85rem;
-  white-space: nowrap;
+  /* Long titles (related guides) must wrap or they widen the page on phones. */
+  white-space: normal;
   transition: border-color 0.25s;
 }
 
 .text-link span {
+  flex: none; /* the arrow never wraps away from its words */
   transition: transform 0.35s var(--ease-out-expo);
 }
 
@@ -292,6 +294,8 @@ body {
 
 .rolling-number > span:not(.sr-only) {
   display: inline-block;
+  /* Copying the figure picks up the sr-only value, not the 0–9 strips. */
+  user-select: none;
   height: 1em;
   line-height: 1;
 }
@@ -404,7 +408,7 @@ body {
 }
 
 .cursor-label {
-  font: 500 0.68rem/1 var(--font-mono);
+  font: 500 0.75rem/1 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--c-bg);
@@ -602,7 +606,7 @@ a:focus-visible .wordmark-dot {
 
 .wordmark-sub {
   margin-top: 0.3rem;
-  font: 500 0.5rem/1 var(--font-mono);
+  font: 500 0.625rem/1 var(--font-mono);
   letter-spacing: 0.32em;
   text-transform: uppercase;
   color: rgb(var(--ink-rgb) / 0.5);
@@ -628,7 +632,8 @@ a:focus-visible .wordmark-dot {
   letter-spacing: -0.075em;
   line-height: 0.95;
   color: transparent;
-  background: linear-gradient(180deg, rgb(var(--ink-rgb) / 0.16), rgb(var(--ink-rgb) / 0) 85%);
+  /* Dims toward the edge but never reaches 0, so the y's tail stays legible. */
+  background: linear-gradient(180deg, rgb(var(--ink-rgb) / 0.16), rgb(var(--ink-rgb) / 0.05));
   -webkit-background-clip: text;
   background-clip: text;
   user-select: none;
@@ -700,7 +705,7 @@ a:focus-visible .wordmark-dot {
   height: 40px;
   padding: 0 0.85rem;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: var(--c-muted);
 }
@@ -766,7 +771,7 @@ a:focus-visible .wordmark-dot {
 }
 
 .mobile-sheet li a span {
-  font: 500 0.7rem/1 var(--font-mono);
+  font: 500 0.75rem/1 var(--font-mono);
   letter-spacing: 0;
   color: var(--c-accent);
 }
@@ -780,6 +785,21 @@ a:focus-visible .wordmark-dot {
   gap: 1.25rem;
   font: 400 0.8rem/1 var(--font-mono);
   color: var(--c-muted);
+}
+
+/* Footer link lists: vertical rhythm that works in both block and grid
+   layouts. Links get a 24px minimum hit area (WCAG 2.5.8), e.g. "AI". */
+.footer-list {
+  row-gap: 0.4rem;
+}
+.footer-list:not(.grid) > li + li {
+  margin-top: 0.4rem;
+}
+.footer-list a,
+[data-touch-pad] a {
+  display: inline-block;
+  min-width: 24px;
+  padding-block: 0.2rem;
 }
 
 /* ===== TOUCH TARGETS =====
@@ -796,9 +816,14 @@ a:focus-visible .wordmark-dot {
     align-items: center;
     min-height: 40px;
   }
-  .site-footer ul.space-y-2 > li + li,
-  .site-footer ul.space-y-3 > li + li {
+  .site-footer ul.space-y-2 > li + li {
     margin-top: 0;
+  }
+  .footer-list {
+    row-gap: 0;
+  }
+  .footer-list > li + li {
+    margin-top: 0 !important;
   }
 }
 
@@ -884,4 +909,6 @@ a:focus-visible .wordmark-dot {
    contact form instead (ContactPage.tsx). */
 .grecaptcha-badge {
   visibility: hidden;
+  /* Keep the off-screen badge from ever widening the page. */
+  right: 0 !important;
 }
