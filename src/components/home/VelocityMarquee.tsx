@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  motion,
+  m,
   useAnimationFrame,
   useMotionValue,
   useScroll,
@@ -49,14 +49,14 @@ function Row({ items, speed, variant }: { items: string[]; speed: number; varian
   const doubled = [...items, ...items];
   return (
     <div className={styles.row}>
-      <motion.div className={styles.track} style={{ x, skewX: reduced ? 0 : skew }}>
+      <m.div className={styles.track} style={{ x, skewX: reduced ? 0 : skew }}>
         {doubled.map((item, i) => (
           <span key={`${item}-${i}`} className={variant === "big" ? styles.big : styles.chip} aria-hidden={i >= items.length}>
             {item}
             {variant === "big" && <i aria-hidden="true">✦</i>}
           </span>
         ))}
-      </motion.div>
+      </m.div>
     </div>
   );
 }

@@ -12,7 +12,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 60% 65% at 20% 60%, rgb(8 8 10 / 0.55), transparent 70%);
+  background: radial-gradient(ellipse 60% 65% at 20% 60%, rgb(var(--bg-rgb) / 0.55), transparent 70%);
 }
 
 .heroInner {
@@ -58,9 +58,9 @@
   padding: 0.55rem 0.85rem;
   border: 1px solid var(--c-line-2);
   border-radius: 999px;
-  font: 500 0.72rem/1 var(--font-mono);
+  font: 500 0.75rem/1 var(--font-mono);
   color: var(--c-muted);
-  background: rgb(8 8 10 / 0.6);
+  background: rgb(var(--bg-rgb) / 0.6);
   transition:
     color 0.2s,
     border-color 0.2s;
@@ -68,7 +68,7 @@
 
 .jump a:hover {
   color: var(--c-ink);
-  border-color: var(--c-accent);
+  border-color: var(--c-accent-mark);
 }
 
 /* ===== Generic blocks ===== */
@@ -113,8 +113,8 @@
 }
 
 .cardIndex {
-  font: 500 0.7rem/1 var(--font-mono);
-  color: var(--c-accent);
+  font: 500 0.75rem/1 var(--font-mono);
+  color: var(--c-accent-ink);
 }
 
 .card h3 {
@@ -167,7 +167,7 @@
 }
 
 .fact dt {
-  font: 500 0.7rem/1.3 var(--font-mono);
+  font: 500 0.75rem/1.3 var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--c-subtle);
@@ -194,14 +194,14 @@
   flex: none;
   width: 9px;
   height: 9px;
-  background: var(--c-accent);
+  background: var(--c-accent-mark);
 }
 
 .liveDot::after {
   content: "";
   position: absolute;
   inset: -5px;
-  border: 1px solid var(--c-accent);
+  border: 1px solid var(--c-accent-mark);
   animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
@@ -240,6 +240,9 @@
 }
 
 .breadcrumbs a {
+  /* 24px+ tap target (WCAG 2.5.8) without changing the line. */
+  display: inline-block;
+  padding-block: 0.2rem;
   color: var(--c-ink);
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -384,8 +387,8 @@
 }
 
 .next li > span {
-  font: 500 0.72rem/1.6 var(--font-mono);
-  color: var(--c-accent);
+  font: 500 0.75rem/1.6 var(--font-mono);
+  color: var(--c-accent-ink);
 }
 
 .next h3 {
@@ -409,7 +412,7 @@
 }
 
 .details dt {
-  font: 500 0.68rem/1 var(--font-mono);
+  font: 500 0.75rem/1 var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--c-subtle);
@@ -420,7 +423,7 @@
 }
 
 .details a:hover {
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 
 .form {
@@ -446,7 +449,7 @@
 
 .field > span,
 .chips legend {
-  font: 500 0.68rem/1 var(--font-mono);
+  font: 500 0.75rem/1 var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--c-muted);
@@ -466,7 +469,7 @@
   font-size: 1.05rem;
   resize: vertical;
   /* The underline fills with the accent from the left on focus. */
-  background-image: linear-gradient(var(--c-accent), var(--c-accent));
+  background-image: linear-gradient(var(--c-accent-mark), var(--c-accent-mark));
   background-size: 0% 1px;
   background-position: 0 100%;
   background-repeat: no-repeat;
@@ -475,7 +478,15 @@
 
 .field input:focus,
 .field textarea:focus {
-  background-size: 100% 1px;
+  /* A 2px accent rule plus a lit label; the transparent outline becomes
+     visible in Windows high-contrast mode, which drops background images. */
+  background-size: 100% 2px;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.field:focus-within > span {
+  color: var(--c-accent-ink);
 }
 
 .field input::placeholder,
@@ -516,9 +527,9 @@
 }
 
 .chips button[aria-pressed="true"] {
-  border-color: var(--c-accent);
+  border-color: var(--c-accent-mark);
   background: var(--c-accent);
-  color: var(--c-bg);
+  color: var(--c-on-accent);
 }
 
 .submitRow {
@@ -535,12 +546,14 @@
 
 .recaptchaNote {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   line-height: 1.5;
   color: var(--c-subtle);
 }
 
 .recaptchaNote a {
+  display: inline-block;
+  padding-block: 0.25rem;
   color: var(--c-muted);
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -575,16 +588,16 @@
 
 .alert {
   padding: 1rem 1.25rem;
-  border: 1px solid rgb(255 122 122 / 0.4);
+  border: 1px solid color-mix(in srgb, var(--c-danger) 40%, transparent);
   border-radius: 12px;
-  background: rgb(255 122 122 / 0.06);
+  background: color-mix(in srgb, var(--c-danger) 6%, transparent);
   font-size: 0.92rem;
   line-height: 1.5;
 }
 
 .alert a,
 .success a {
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -602,7 +615,7 @@
   height: 52px;
   border-radius: 50%;
   background: var(--c-accent);
-  color: var(--c-bg);
+  color: var(--c-on-accent);
   font-size: 1.4rem;
   font-weight: 600;
 }
@@ -708,10 +721,10 @@
 .detailLocation {
   display: inline-block;
   margin-top: 1rem;
-  font: 500 0.72rem/1.3 var(--font-mono);
+  font: 500 0.75rem/1.3 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 
 .detailMetaGrid {
@@ -722,7 +735,7 @@
 }
 
 .detailSubhead {
-  font: 500 0.72rem/1.3 var(--font-mono);
+  font: 500 0.75rem/1.3 var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--c-subtle);
@@ -777,7 +790,7 @@
 }
 
 .comparisonTable thead th {
-  font: 500 0.72rem/1.3 var(--font-mono);
+  font: 500 0.75rem/1.3 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--c-ink);
@@ -797,6 +810,64 @@
 .comparisonTable tbody tr:last-child th,
 .comparisonTable tbody tr:last-child td {
   border-bottom: 0;
+}
+
+.tableWrap:focus-visible {
+  outline: 2px solid var(--c-accent-ink);
+  outline-offset: 3px;
+}
+
+/* Phones: each row becomes a card; values carry their column name. */
+@media (max-width: 640px) {
+  .comparisonTable,
+  .comparisonTable tbody,
+  .comparisonTable tr,
+  .comparisonTable th,
+  .comparisonTable td {
+    display: block;
+  }
+
+  .comparisonTable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .comparisonTable tbody tr {
+    padding: 1.1rem 1.15rem;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .comparisonTable tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .comparisonTable th,
+  .comparisonTable td {
+    padding: 0;
+    border: 0;
+  }
+
+  .comparisonTable tbody th {
+    margin-bottom: 0.6rem;
+    white-space: normal;
+  }
+
+  .comparisonTable tbody td + td {
+    margin-top: 0.75rem;
+  }
+
+  .comparisonTable td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.25rem;
+    font: 500 0.75rem/1.3 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-accent-ink);
+  }
 }
 
 .detailCta {

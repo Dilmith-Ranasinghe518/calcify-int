@@ -22,10 +22,12 @@ function parse(text: string): Word[] {
   });
 }
 
-const FLOOR = 0.16;
+// Unlit words stay at ≥3.4:1 — readable (WCAG AA for large text) even if the
+// visitor stops scrolling mid-statement; lit words still clearly lead. The
+// floor is a CSS token (--scrub-floor) because light mode needs more ink.
 
 /**
- * Scroll-scrubbed reading: each word brightens from 16% to full as the
+ * Scroll-scrubbed reading: each word brightens from 40% to full as the
  * paragraph travels up the viewport, so the copy is "read in" by the scroll.
  * Words are real text the whole time; reduced motion renders it fully lit.
  */
@@ -41,7 +43,7 @@ export default function ScrubText({ text, className = "" }: { text: string; clas
     const n = spans.length;
     spans.forEach((span, i) => {
       const t = Math.min(1, Math.max(0, p * n - i));
-      span.style.opacity = String(FLOOR + (1 - FLOOR) * t);
+      span.style.setProperty("--lit", String(t));
     });
   };
 

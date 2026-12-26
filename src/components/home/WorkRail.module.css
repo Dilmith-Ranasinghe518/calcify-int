@@ -35,7 +35,7 @@
 
 .kicker,
 .hint {
-  font: 500 0.7rem/1 var(--font-mono);
+  font: 500 0.75rem/1 var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--c-subtle);
@@ -58,7 +58,7 @@
   display: inline-block;
   margin-left: 0.4rem;
   font-style: normal;
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
   animation: nudge 1.4s ease-in-out infinite;
 }
 
@@ -105,7 +105,7 @@
   position: absolute;
   top: 1rem;
   z-index: 1;
-  font: 500 0.68rem/1 var(--font-mono);
+  font: 500 0.75rem/1 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -144,7 +144,7 @@
 }
 
 .cardTitleLink:hover {
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 
 .body p {
@@ -172,7 +172,7 @@
   padding: 0.4rem 0.65rem;
   border: 1px solid var(--c-line-2);
   border-radius: 999px;
-  font: 500 0.7rem/1 var(--font-mono);
+  font: 500 0.75rem/1 var(--font-mono);
   color: var(--c-accent-2);
   white-space: nowrap;
 }
@@ -204,7 +204,7 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 1.5rem;
-  font: 500 0.72rem/1 var(--font-mono);
+  font: 500 0.75rem/1 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--c-muted);
@@ -227,7 +227,7 @@
 .rail i {
   display: block;
   height: 100%;
-  background: var(--c-accent);
+  background: var(--c-accent-mark);
   transform-origin: left;
 }
 

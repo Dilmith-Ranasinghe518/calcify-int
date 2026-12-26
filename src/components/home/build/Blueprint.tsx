@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useTransform, type MotionValue } from "framer-motion";
+import { m, useTransform, type MotionValue } from "framer-motion";
 import { REGIONS, SCREEN, type Region } from "./layout";
 import styles from "./build.module.css";
 
@@ -14,7 +14,7 @@ function Outline({ region, index, progress }: { region: Region; index: number; p
 
   return (
     <g>
-      <motion.rect
+      <m.rect
         x={x + pad}
         y={y + pad}
         width={w - pad * 2}
@@ -23,7 +23,7 @@ function Outline({ region, index, progress }: { region: Region; index: number; p
         className={styles.bpRect}
         style={{ pathLength }}
       />
-      <motion.g style={{ opacity: fill }}>
+      <m.g style={{ opacity: fill }}>
         {/* Skeleton bars hint at the content to come */}
         {region.id === "nav" ? (
           Array.from({ length: 6 }, (_, i) => (
@@ -49,7 +49,7 @@ function Outline({ region, index, progress }: { region: Region; index: number; p
         <text x={x + 16} y={y + 22} className={styles.bpLabel}>
           {region.label}
         </text>
-      </motion.g>
+      </m.g>
     </g>
   );
 }
@@ -69,11 +69,11 @@ export default function Blueprint({ progress }: { progress: MotionValue<number> 
           <path d="M25 0H0V25" className={styles.bpGrid} />
         </pattern>
       </defs>
-      <motion.rect width={SCREEN.w} height={SCREEN.h} fill="url(#bp-grid)" style={{ opacity: guides }} />
+      <m.rect width={SCREEN.w} height={SCREEN.h} fill="url(#bp-grid)" style={{ opacity: guides }} />
       {REGIONS.map((r, i) => (
         <Outline key={r.id} region={r} index={i} progress={progress} />
       ))}
-      <motion.g style={{ opacity: dims }} className={styles.bpDims}>
+      <m.g style={{ opacity: dims }} className={styles.bpDims}>
         <path d="M196 620H716" />
         <path d="M196 614V626M716 614V626" />
         <text x={456} y={612} textAnchor="middle">
@@ -83,7 +83,7 @@ export default function Blueprint({ progress }: { progress: MotionValue<number> 
         <text x={986} y={402} textAnchor="end">
           405
         </text>
-      </motion.g>
+      </m.g>
     </svg>
   );
 }

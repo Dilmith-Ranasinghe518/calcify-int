@@ -10,6 +10,7 @@ import {
   SITE_URL,
   webPageSchema,
 } from "@/lib/site";
+import ComparisonTable from "@/components/pages/ComparisonTable";
 import styles from "@/components/pages/pages.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -115,28 +116,7 @@ export default async function GuideDetailPage({ params }: Props) {
         <section className={styles.detailSection} data-lattice="calm">
           <h2>{guide.comparison.title}</h2>
           <p>{guide.comparison.intro}</p>
-          <div className={styles.tableWrap}>
-            <table className={styles.comparisonTable}>
-              <thead>
-                <tr>
-                  {guide.comparison.columns.map((col) => (
-                    <th key={col} scope="col">
-                      {col}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {guide.comparison.rows.map(([label, col1, col2]) => (
-                  <tr key={label}>
-                    <th scope="row">{label}</th>
-                    <td>{col1}</td>
-                    <td>{col2}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ComparisonTable comparison={guide.comparison} />
         </section>
       )}
 

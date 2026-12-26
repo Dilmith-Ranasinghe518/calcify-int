@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -9,6 +9,7 @@ import { lockScroll } from "@/lib/scroll";
 import { HoverScramble } from "@/components/motion/Scramble";
 import Magnetic from "@/components/motion/Magnetic";
 import Wordmark from "./Wordmark";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Nav() {
   const pathname = usePathname();
@@ -68,7 +69,7 @@ export default function Nav() {
             {nav.links.map((link) => (
               <li key={link.href} className="relative" onPointerEnter={() => setHovered(link.href)}>
                 {hovered === link.href && (
-                  <motion.span
+                  <m.span
                     layoutId="nav-hover"
                     className="studio-nav-hover"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
@@ -84,6 +85,7 @@ export default function Nav() {
               </li>
             ))}
           </ul>
+          <ThemeToggle />
           <Magnetic strength={0.2}>
             <Link href={nav.cta.href} className="btn btn-primary">
               {nav.cta.label} <span aria-hidden="true">↗</span>
@@ -91,7 +93,9 @@ export default function Nav() {
           </Magnetic>
         </div>
 
-        {/* Mobile toggle */}
+        {/* Mobile: theme + menu toggle */}
+        <div className="flex items-center gap-2 lg:hidden">
+        <ThemeToggle />
         <button
           type="button"
           onClick={() => setMobileOpen((v) => !v)}
@@ -107,12 +111,13 @@ export default function Nav() {
             className={`block h-px w-5 bg-ink transition-transform duration-300 ${mobileOpen ? "-translate-y-[3.5px] -rotate-45" : ""}`}
           />
         </button>
+        </div>
       </nav>
 
       {/* Mobile sheet */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <m.div
             id="mobile-menu"
             className="mobile-sheet lg:hidden"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
@@ -122,7 +127,7 @@ export default function Nav() {
           >
             <ul>
               {nav.links.map((link, i) => (
-                <motion.li
+                <m.li
                   key={link.href}
                   initial={{ y: 40, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
@@ -132,7 +137,7 @@ export default function Nav() {
                     <span>0{i + 1}</span>
                     {link.label}
                   </Link>
-                </motion.li>
+                </m.li>
               ))}
             </ul>
             <div className="mobile-sheet-foot">
@@ -141,7 +146,7 @@ export default function Nav() {
               </Link>
               <a href={`mailto:${brand.email}`}>{brand.email}</a>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

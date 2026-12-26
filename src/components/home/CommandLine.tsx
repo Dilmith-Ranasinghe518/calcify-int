@@ -91,7 +91,7 @@ export default function CommandLine() {
   }, [lines]);
 
   return (
-    <div ref={rootRef} className={styles.shell} onClick={() => inputRef.current?.focus()}>
+    <div ref={rootRef} className={`${styles.shell} theme-dark`} onClick={() => inputRef.current?.focus()}>
       <div className={styles.shellBar} aria-hidden="true">
         <span>
           <i />
