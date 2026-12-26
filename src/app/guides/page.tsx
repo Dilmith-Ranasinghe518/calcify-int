@@ -11,7 +11,7 @@ import styles from "@/components/pages/pages.module.css";
 
 const title = `Engineering Guides | ${brand.name}`;
 const description =
-  "Architecture guides on custom ERP vs. off-the-shelf, native vs. Flutter, phased legacy modernisation, and remote engineering from Colombo for Australia, UK & US teams.";
+  "Guides on software cost and timelines, Odoo vs. custom ERP, native vs. Flutter, legacy modernisation and outsourcing to Sri Lanka for Australia, UK & US teams.";
 
 export const metadata = pageMetadata("/guides", title, description, {
   url: `${SITE_URL}/guides/opengraph-image`,
@@ -49,7 +49,7 @@ export default function GuidesIndexPage() {
         eyebrow="Guides"
         label="Architecture and delivery guides"
         lines={["Architecture and", <em key="em">delivery guides.</em>]}
-        intro="Clear, side-by-side comparisons on ERP, mobile, legacy modernisation, and remote software delivery from Colombo, Sri Lanka for local and international teams."
+        intro="Straight answers on cost, timelines and architecture: ERP, mobile, legacy modernisation and outsourcing to Colombo, Sri Lanka, for local and international teams."
         aside={
           <Link href="/services" className="text-link">
             Explore all 9 services <span aria-hidden="true">↗</span>

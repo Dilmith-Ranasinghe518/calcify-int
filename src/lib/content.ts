@@ -14,7 +14,7 @@ export const nav = {
   links: [
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
-    { label: "Work", href: "/#work" },
+    { label: "Work", href: "/work" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavLink[],
@@ -893,6 +893,14 @@ export const pageFaqs: Record<"home" | "about" | "services" | "contact", FaqItem
 };
 
 export type Concept = {
+  slug: string;
+  /**
+   * "concept": a platform we are set up to build, written as a study of how we
+   * would approach it. Never present a concept as client work.
+   * "case-study": a real, shipped client project; fill in `client` and `results`
+   * only with facts the client has agreed to publish.
+   */
+  kind: "concept" | "case-study";
   title: string;
   category: string;
   body: string;
@@ -900,43 +908,198 @@ export type Concept = {
   servicePath: `/services/${string}`;
   /** Which code-drawn scene illustrates it (see ConceptVisual). */
   visual: "bank" | "scan" | "city" | "commerce";
+  /** Meta description for the study page (≤160 chars). */
+  description: string;
+  /** Case studies only: client name or an anonymised description. */
+  client?: string;
+  /** Case studies only: measured outcomes the client agreed to publish. */
+  results?: Fact[];
+  challenge: string[];
+  approach: { heading: string; body: string }[];
+  architecture: string[];
+  /** Concepts: what the platform is designed to achieve (targets, not claims). */
+  outcomes: string[];
 };
 
 /** Platforms we are set up to build — concepts, not client case studies. */
 export const work: Concept[] = [
   {
+    slug: "digital-banking-platform",
+    kind: "concept",
     title: "Digital banking platform",
     category: "ERP / FinTech",
     body: "Accounts, payments, lending and reporting on one modern core — designed to migrate from legacy systems without downtime.",
     stack: ["Next.js", "Kotlin", "PostgreSQL"],
     servicePath: "/services/erp-development",
     visual: "bank",
+    description:
+      "Concept study: how Calcify would build a digital banking core for accounts, payments and lending, migrated from legacy systems without downtime.",
+    challenge: [
+      "Many banks, microfinance institutions and credit cooperatives run on cores that are decades old. Products take months to launch, reports are stitched together from overnight batch files, and every new channel means another fragile integration.",
+      "Replacing the core is high-stakes: balances must reconcile to the cent, regulators expect a full audit trail, and customers cannot lose access to their money for a single day.",
+    ],
+    approach: [
+      {
+        heading: "Strangler migration, not a big-bang switch",
+        body: "New services sit beside the legacy core and take over one product at a time (savings first, then payments, then lending). Both systems run in parallel with automated reconciliation until each product is proven.",
+      },
+      {
+        heading: "Ledger first",
+        body: "A double-entry ledger with immutable postings is the source of truth. Every balance can be rebuilt from its history, which makes audits and reconciliation straightforward.",
+      },
+      {
+        heading: "Channels on one API",
+        body: "Web banking, mobile apps, branch tools and partner integrations all use the same documented API, so a feature ships to every channel at once.",
+      },
+    ],
+    architecture: [
+      "Kotlin services for accounts, payments and lending, each owning its data in PostgreSQL",
+      "Event stream between services, so reporting and fraud checks never slow down transactions",
+      "Next.js customer and staff portals with role-based access and maker-checker approvals",
+      "Automated reconciliation against the legacy core during migration",
+      "Audit log of every change, with data encrypted at rest and in transit",
+    ],
+    outcomes: [
+      "New products configured in weeks rather than months",
+      "Real-time balances and reporting instead of overnight batches",
+      "A phased migration with no customer-facing downtime",
+      "A complete, queryable audit trail for regulators",
+    ],
   },
   {
+    slug: "ai-diagnostics-assistant",
+    kind: "concept",
     title: "AI diagnostics assistant",
     category: "AI / HealthTech",
     body: "Computer-vision models that pre-read medical images and route urgent cases first, with clinicians always in the loop.",
     stack: ["Python", "PyTorch", "FHIR"],
     servicePath: "/services/ai-development",
     visual: "scan",
+    description:
+      "Concept study: an AI assistant that pre-reads medical images and prioritises urgent cases for clinicians, built on FHIR with humans always in the loop.",
+    challenge: [
+      "Radiology and pathology teams face growing image volumes with the same number of specialists. Urgent findings can wait in a queue behind routine scans simply because of arrival order.",
+      "Any AI in this setting must support clinicians rather than replace them, explain its suggestions, and fit into the systems hospitals already use.",
+    ],
+    approach: [
+      {
+        heading: "Triage, not diagnosis",
+        body: "The model scores each study for likely urgency and highlights regions of interest. Clinicians still read every case; the assistant changes the order and draws attention, it never signs off.",
+      },
+      {
+        heading: "Built on healthcare standards",
+        body: "Studies and results flow through FHIR and DICOM interfaces, so the assistant plugs into existing PACS and hospital information systems instead of becoming another silo.",
+      },
+      {
+        heading: "Measured before it is trusted",
+        body: "Models are validated on local, held-out data with clinicians, monitored for drift after launch, and every suggestion is logged alongside the final clinical decision.",
+      },
+    ],
+    architecture: [
+      "PyTorch computer-vision models served behind an internal inference API",
+      "FHIR and DICOM integration with existing PACS and hospital systems",
+      "Priority worklist with region-of-interest overlays for clinicians",
+      "Model monitoring, versioning and a full audit log of suggestions and decisions",
+      "De-identified data pipelines and role-based access for patient privacy",
+    ],
+    outcomes: [
+      "Urgent studies reach a clinician sooner",
+      "Clinicians stay in control of every decision",
+      "Fits existing hospital systems rather than replacing them",
+      "Transparent, auditable model behaviour over time",
+    ],
   },
   {
+    slug: "smart-city-operations",
+    kind: "concept",
     title: "Smart city operations",
     category: "IoT / Cloud",
     body: "Live sensor data for traffic, energy and waste on one control-room dashboard, running on resilient multi-cloud infrastructure.",
     stack: ["MQTT", "Kubernetes", "AWS"],
     servicePath: "/services/cloud-solutions",
     visual: "city",
+    description:
+      "Concept study: a control-room platform that brings live traffic, energy and waste sensor data together on resilient cloud infrastructure.",
+    challenge: [
+      "City departments often run separate systems for traffic signals, street lighting, energy and waste collection. Operators switch between screens, and data that could prevent problems arrives too late to act on.",
+      "Sensors are spread across a city on unreliable networks, and the platform has to keep working when connections drop or a cloud region has an outage.",
+    ],
+    approach: [
+      {
+        heading: "One live picture",
+        body: "Sensor feeds from every department arrive through a single MQTT gateway and appear on one map-based control-room dashboard, with alerts routed to the right team.",
+      },
+      {
+        heading: "Built for unreliable networks",
+        body: "Edge devices buffer readings when offline and sync when they reconnect, so no data is lost and the dashboard shows how fresh each reading is.",
+      },
+      {
+        heading: "Resilient by design",
+        body: "Services run on Kubernetes across availability zones, with infrastructure as code so the whole platform can be rebuilt in another region if needed.",
+      },
+    ],
+    architecture: [
+      "MQTT ingestion gateway with device identity and certificates",
+      "Kubernetes services on AWS across multiple availability zones",
+      "Time-series storage for sensor history and trend analysis",
+      "Map-based control-room dashboard with role-based alerting",
+      "Infrastructure as code, monitoring and automated failover",
+    ],
+    outcomes: [
+      "Departments working from one shared, live view of the city",
+      "Faster response to faults, congestion and overflowing bins",
+      "No data lost when sensors go offline",
+      "A platform that keeps running through infrastructure failures",
+    ],
   },
   {
+    slug: "omnichannel-commerce",
+    kind: "concept",
     title: "Omnichannel commerce",
     category: "Web / Mobile",
     body: "One system for web, mobile and in-store — catalogue, payments, inventory and fulfilment kept in sync in real time.",
     stack: ["Flutter", "Node.js", "Stripe"],
     servicePath: "/services/web-development",
     visual: "commerce",
+    description:
+      "Concept study: one commerce platform for web, mobile and in-store sales, with catalogue, payments, inventory and fulfilment in sync in real time.",
+    challenge: [
+      "Retailers selling online, in an app and in stores often run a different system for each. Stock counts drift, a product sells out online while it sits on a shelf, and customers get different prices and promotions depending on where they shop.",
+      "Every extra channel multiplies the manual work of keeping catalogues, orders and inventory aligned.",
+    ],
+    approach: [
+      {
+        heading: "One catalogue and one stock count",
+        body: "Products, prices and inventory live in a single service that every channel reads from, so a sale anywhere updates availability everywhere within seconds.",
+      },
+      {
+        heading: "Shared apps, native feel",
+        body: "A Flutter app serves iOS and Android customers and in-store staff from one codebase, alongside a fast web storefront on the same API.",
+      },
+      {
+        heading: "Fulfilment that picks the best source",
+        body: "Orders are routed to the nearest store or warehouse with stock, with click-and-collect and returns handled across channels.",
+      },
+    ],
+    architecture: [
+      "Node.js services for catalogue, pricing, inventory and orders",
+      "Flutter apps for customers and in-store staff; web storefront on the same API",
+      "Stripe payments, with local gateways where needed",
+      "Real-time inventory events across stores, warehouses and online",
+      "Integration with accounting, couriers and existing POS systems",
+    ],
+    outcomes: [
+      "Accurate stock across every channel",
+      "Consistent prices and promotions online and in store",
+      "Faster fulfilment from the nearest location",
+      "One platform to maintain instead of several",
+    ],
   },
 ];
+
+export function getWorkBySlug(slug: string): Concept | undefined {
+  return work.find((w) => w.slug === slug);
+}
 
 export const footer = {
   tagline:
@@ -963,7 +1126,7 @@ export const footer = {
       links: [
         { label: "Engineering Guides", href: "/guides" },
         { label: "Australia Delivery", href: "/regions/australia" },
-        { label: "What we build", href: "/#work" },
+        { label: "What we build", href: "/work" },
         { label: "How we build", href: "/#build" },
         { label: "Process", href: "/#process" },
         { label: "LLM Summary", href: "/llms.txt" },

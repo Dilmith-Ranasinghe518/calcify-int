@@ -897,3 +897,88 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* ===== WORK STUDIES (app/work) ===== */
+.studyCard {
+  display: flex;
+  flex-direction: column;
+}
+
+.studyVisual {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: 12px;
+}
+
+.studyVisualHero {
+  margin: 2.5rem 0 0;
+  aspect-ratio: 21 / 9;
+  border-radius: var(--radius-card);
+}
+
+.studyNote {
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  color: var(--c-muted);
+}
+
+.studyApproach {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.studyApproach > div {
+  padding: 1.5rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-card);
+  background: var(--c-surface);
+}
+
+.studyApproach h3 {
+  margin-top: 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.studyApproach p {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--c-muted);
+}
+
+.studyResults {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.studyResults > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.4rem;
+  padding: 1.25rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-card);
+}
+
+.studyResults dt {
+  font: 500 0.75rem/1.3 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-subtle);
+}
+
+.studyResults dd {
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: var(--c-ink);
+}

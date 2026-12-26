@@ -10,6 +10,7 @@ import {
   type Service,
 } from "./content";
 import { BUDGETS } from "./enquiry";
+import type { Concept } from "./content";
 import { GUIDES, getGuideBySlug, type Guide } from "./guides";
 import { SITE_DESCRIPTION, SITE_URL } from "./site";
 
@@ -72,6 +73,7 @@ export function buildLlmsTxt(): string {
 - [Home](${abs("/")}) ([Markdown](${mdUrl("/")})) — Overview of engineering studio, delivery workflow, concept platforms and FAQs
 - [Services](${abs("/services")}) ([Markdown](${mdUrl("/services")})) — All 9 engineering disciplines under one roof
 - [Engineering Guides](${abs("/guides")}) ([Markdown](${mdUrl("/guides")})) — Architecture and delivery guides
+- [Work](${abs("/work")}) ([Markdown](${mdUrl("/work")})) — Concept studies of platforms we build (not client case studies)
 - [Australia Delivery](${abs("/regions/australia")}) ([Markdown](${mdUrl("/regions/australia")})) — Colombo engineering with daily AEST/AWST overlap and Australian cloud/Privacy Act alignment
 - [About](${abs("/about")}) ([Markdown](${mdUrl("/about")})) — Studio principles, zero-handoff team model and engagement facts
 - [Contact](${abs("/contact")}) ([Markdown](${mdUrl("/contact")})) — Project brief process, direct email/phone/WhatsApp and enquiry form
@@ -80,6 +82,9 @@ export function buildLlmsTxt(): string {
 
 ## Engineering Guides
 ${GUIDES.map((g) => `- [${g.title}](${abs(`/guides/${g.slug}`)}) ([Markdown](${mdUrl(`/guides/${g.slug}`)})): ${g.tldr}`).join("\n")}
+
+## Work: Concept Studies
+${work.map((w) => `- [${w.title}](${abs(`/work/${w.slug}`)}) ([Markdown](${mdUrl(`/work/${w.slug}`)})): ${w.body}`).join("\n")}
 
 ## Services
 ${services
@@ -126,6 +131,31 @@ ${services.map(formatServiceMarkdown).join("\n---\n\n")}
 ---
 
 ${GUIDES.map(formatGuideMarkdown).join("\n---\n\n")}
+`;
+}
+
+function formatWorkMarkdown(w: Concept) {
+  const label = w.kind === "concept" ? "Concept study (illustrative, not a client project)" : "Case study";
+  return `# ${w.title} — ${label}
+
+> ${w.body}
+
+- Canonical URL: ${abs(`/work/${w.slug}`)}
+- Category: ${w.category}
+- Related service: ${abs(w.servicePath)}
+- Typical stack: ${w.stack.join(", ")}
+${w.client ? `- Client: ${w.client}\n` : ""}${w.results?.length ? `\n## Results\n${w.results.map((r) => `- **${r.value}** ${r.label}`).join("\n")}\n` : ""}
+## The challenge
+${w.challenge.join("\n\n")}
+
+## Approach
+${w.approach.map((a) => `### ${a.heading}\n${a.body}`).join("\n\n")}
+
+## Architecture
+${w.architecture.map((a) => `- ${a}`).join("\n")}
+
+## ${w.kind === "concept" ? "What it is designed to achieve" : "Outcomes"}
+${w.outcomes.map((o) => `- ${o}`).join("\n")}
 `;
 }
 
@@ -254,6 +284,22 @@ ${GUIDES.map((g) => `## ${g.title}\n${g.tldr}\n\nRead guide: ${abs(`/guides/${g.
 `;
   }
 
+  if (path === "/work") {
+    return `# Work — ${brand.name}
+
+> Concept studies of platforms ${brand.name} is set up to build. These are illustrative, not client case studies.
+
+- Canonical URL: ${abs("/work")}
+
+${work.map((w) => `## ${w.title} (${w.category})\n${w.body}\n\nRead study: ${abs(`/work/${w.slug}`)}`).join("\n\n")}
+`;
+  }
+
+  if (path.startsWith("/work/")) {
+    const w = work.find((x) => x.slug === path.slice("/work/".length));
+    if (w) return formatWorkMarkdown(w);
+  }
+
   if (path.startsWith("/guides/")) {
     const guide = getGuideBySlug(path.slice("/guides/".length));
     if (guide) return formatGuideMarkdown(guide);
@@ -277,10 +323,12 @@ export const MARKDOWN_STATIC_SLUGS: string[][] = [
   [],
   ["services"],
   ["guides"],
+  ["work"],
   ["regions", "australia"],
   ["about"],
   ["contact"],
   ["privacy"],
   ...services.map((s) => s.path.slice(1).split("/")),
   ...GUIDES.map((g) => ["guides", g.slug]),
+  ...work.map((w) => ["work", w.slug]),
 ];

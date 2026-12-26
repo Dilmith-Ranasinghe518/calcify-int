@@ -9,6 +9,7 @@ import FaqSection from "@/components/sections/FaqSection";
 import { brand, contactSteps, pageFaqs } from "@/lib/content";
 import { BUDGETS, INTERESTS, type EnquiryState } from "@/lib/enquiry";
 import { getRecaptchaToken, RECAPTCHA_SITE_KEY } from "@/lib/recaptcha";
+import { trackEvent } from "@/lib/analytics";
 import Script from "next/script";
 import styles from "./pages.module.css";
 
@@ -39,6 +40,18 @@ export default function ContactPage() {
       setInterests((prev) => (prev.includes(requested) ? prev : [...prev, requested]));
     }
   }, []);
+
+  // Conversion: fires once per successful enquiry (each send returns a new state object).
+  useEffect(() => {
+    if (state.status !== "sent") return;
+    trackEvent("generate_lead", {
+      form_name: "contact",
+      interests: interests.join(", ") || undefined,
+      budget: budget ?? undefined,
+    });
+    // Only the send result should trigger this, not later chip changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state]);
 
   const toggle = (v: string) => setInterests((list) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]));
 
