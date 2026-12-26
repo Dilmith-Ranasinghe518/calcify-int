@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { THEME_EVENT } from "@/lib/theme";
 import { INTRO_DONE, introPending } from "@/lib/intro";
 
 /**
@@ -81,11 +82,19 @@ export default function Lattice() {
     const lowPower = Boolean(connection?.saveData) || (navigator.hardwareConcurrency ?? 8) <= 4;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches || lowPower;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const ACCENT = rgbToken("--accent-rgb", "212 255 63");
-    const ACCENT2 = rgbToken("--accent-2-rgb", "185 168 255");
-    const INK = rgbToken("--ink-rgb", "242 241 236");
-    const glow = glowSprite(ACCENT, 64);
-    const glowInk = glowSprite(INK, 64);
+    // Colours come from the theme tokens and are re-read when the theme changes.
+    let ACCENT = "", ACCENT2 = "", INK = "";
+    let INK_K = 1; // light mode thins the dark ink so it doesn't crowd the page
+    let glow: HTMLCanvasElement, glowInk: HTMLCanvasElement;
+    const readColors = () => {
+      ACCENT = rgbToken("--accent-rgb", "212 255 63");
+      ACCENT2 = rgbToken("--accent-2-rgb", "185 168 255");
+      INK = rgbToken("--ink-rgb", "242 241 236");
+      INK_K = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--lattice-ink-k")) || 1;
+      glow = glowSprite(ACCENT, 64);
+      glowInk = glowSprite(INK, 64);
+    };
+    readColors();
 
     let w = 0;
     let h = 0;
@@ -330,7 +339,7 @@ export default function Lattice() {
       for (let k = 0; k < BUCKETS; k++) {
         const t = 1 - k / BUCKETS;
         ctx.lineWidth = (0.6 + t * 1.3) * dpr;
-        ctx.strokeStyle = `rgba(${INK},${((0.06 + t * 0.32) * level).toFixed(3)})`;
+        ctx.strokeStyle = `rgba(${INK},${((0.06 + t * 0.32) * level * INK_K).toFixed(3)})`;
         ctx.stroke(paths[k]);
       }
 
@@ -412,7 +421,7 @@ export default function Lattice() {
         ctx.fillStyle =
           n.flash > 0.05
             ? `rgba(${ACCENT},${0.6 + n.flash * 0.4})`
-            : `rgba(${INK},${((0.3 + n.z * 0.55) * level).toFixed(2)})`;
+            : `rgba(${INK},${((0.3 + n.z * 0.55) * level * INK_K).toFixed(2)})`;
         ctx.fill();
       }
 
@@ -478,12 +487,18 @@ export default function Lattice() {
       sendWave(e.clientX * dpr, e.clientY * dpr);
     };
     const onVisibility = () => (document.hidden ? stop() : start());
+    const onTheme = () => {
+      readColors();
+      // The still frame never redraws on its own.
+      if (!running) draw();
+    };
 
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onPointer, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
     window.addEventListener("pointerdown", onClick, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener(THEME_EVENT, onTheme);
 
     resize();
     if (reduced) {
@@ -500,6 +515,7 @@ export default function Lattice() {
       document.documentElement.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("pointerdown", onClick);
       document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener(THEME_EVENT, onTheme);
     };
   }, []);
 

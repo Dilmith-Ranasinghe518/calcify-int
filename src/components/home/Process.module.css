@@ -39,7 +39,7 @@
 
 .counter span {
   display: inline-block;
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -74,7 +74,7 @@
 .spine i {
   display: block;
   height: 100%;
-  background: linear-gradient(180deg, var(--c-accent), var(--c-accent));
+  background: linear-gradient(180deg, var(--c-accent-mark), var(--c-accent-mark));
   transform-origin: top;
 }
 
@@ -109,7 +109,7 @@
 }
 
 .list li[data-reached="true"] .dot {
-  border-color: var(--c-accent);
+  border-color: var(--c-accent-mark);
   box-shadow: 0 0 0 6px rgb(var(--accent-rgb) / 0.12);
 }
 

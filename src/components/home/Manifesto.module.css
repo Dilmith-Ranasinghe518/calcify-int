@@ -72,7 +72,7 @@
   left: 0;
   width: 40%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--c-accent), transparent);
+  background: linear-gradient(90deg, transparent, var(--c-accent-mark), transparent);
   animation: sweep 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 

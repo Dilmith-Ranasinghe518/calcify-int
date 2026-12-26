@@ -20,7 +20,7 @@ function Card({ item, index, progress }: { item: (typeof work)[number]; index: n
   const shift = useTransform(progress, [0, 1], ["-4%", "4%"]);
   return (
     <article className={styles.card}>
-      <div className={styles.media}>
+      <div className={`${styles.media} theme-dark`}>
         <m.div className={styles.mediaInner} style={{ x: shift }}>
           <ConceptVisual kind={item.visual} />
         </m.div>

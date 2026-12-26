@@ -16,17 +16,27 @@ image, video or logo files in the repository.
 
 ## Tokens (`src/app/globals.css`)
 
-| Token | Value | Use |
-|---|---|---|
-| `--c-bg` | `#08080a` | page |
-| `--c-surface` / `--c-surface-2` | `#0f0f12` / `#16161a` | cards, panels |
-| `--c-line` / `--c-line-2` | `#222227` / `#2f2f36` | hairlines |
-| `--c-ink` / `--c-muted` / `--c-subtle` | `#f2f1ec` / `#9a9aa2` / `#7e7e86` | text |
-| `--c-accent` (`--accent-rgb`) | `#d4ff3f` | the one accent: CTAs, emphasis, live state |
-| `--c-accent-2` (`--accent-2-rgb`) | `#b9a8ff` | secondary detail, data |
-| `--c-amber` | `#ffb454` | warnings in demo UIs |
+| Token | Dark | Light | Use |
+|---|---|---|---|
+| `--c-bg` | `#08080a` | `#f6f5f1` | page |
+| `--c-surface` / `--c-surface-2` | `#0f0f12` / `#16161a` | `#ffffff` / `#eeede8` | cards, panels |
+| `--c-line` / `--c-line-2` | `#222227` / `#2f2f36` | `#e1dfd8` / `#cfccc3` | hairlines |
+| `--c-ink` / `--c-muted` / `--c-subtle` | `#f2f1ec` / `#9a9aa2` / `#7e7e86` | `#121214` / `#55555c` / `#6b6b72` | text |
+| `--c-accent` | `#d4ff3f` | `#d4ff3f` | chartreuse **fills** only (buttons, chips, selection); text on it is `--c-on-accent` |
+| `--c-accent-ink` | `#d4ff3f` | `#4f6b00` | accent **text** and focus outlines (passes AA on the page) |
+| `--c-accent-mark` | `#d4ff3f` | `#7aa800` | small decorative marks: dots, bars, borders, gradients |
+| `--accent-rgb` | `212 255 63` | `122 168 0` | translucent accent glows, the Lattice |
+| `--c-accent-2` (`--accent-2-rgb`) | `#b9a8ff` | `#5b45c9` | secondary detail, data |
+| `--c-amber` / `--c-danger` | `#ffb454` / `#ff7a7a` | `#8f5600` / `#b42323` | warnings, errors |
+| `--bg-rgb` / `--surface-rgb` | page / card as rgb | same | translucent veils and frosted panels |
+| `--shadow-rgb` × `--shadow-k` | black × 1 | warm brown × 0.35 | drop shadows (`calc(a * var(--shadow-k))`) |
 
-Change the accent in `:root` (hex and rgb) and everything follows, canvases included.
+**Light and dark.** `<html data-theme>` picks the palette: a saved choice
+(`localStorage["calcify:theme"]`, set by the nav toggle) wins, otherwise the
+OS setting. The inline script in `lib/theme.ts` sets it before first paint.
+Never hard-code a colour on the page; use a token. Mock product screens
+(build window, concept art, service visuals, terminal) carry `.theme-dark`, which
+re-applies the dark tokens inside them, so they stay dark in both themes.
 
 **Type**: Onest (display + body), Instrument Serif italic (the one emphasised
 phrase per headline, via `<em>`), JetBrains Mono (labels, data, code).

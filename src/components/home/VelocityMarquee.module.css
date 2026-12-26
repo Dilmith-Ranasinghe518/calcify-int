@@ -42,7 +42,7 @@
   line-height: 1;
   white-space: nowrap;
   color: transparent;
-  -webkit-text-stroke: 1px rgb(244 243 239 / 0.32);
+  -webkit-text-stroke: 1px rgb(var(--ink-rgb) / 0.32);
   transition: color 0.3s, -webkit-text-stroke-color 0.3s;
 }
 
@@ -54,7 +54,7 @@
 .big i {
   font-style: normal;
   font-size: 0.3em;
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
   -webkit-text-stroke: 0;
 }
 

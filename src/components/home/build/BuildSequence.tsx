@@ -121,7 +121,7 @@ export default function BuildSequence() {
             </ol>
           </div>
 
-          <div className={styles.window} data-stage={STAGES[current].key} aria-hidden="true" data-nosnippet="">
+          <div className={`${styles.window} theme-dark`} data-stage={STAGES[current].key} aria-hidden="true" data-nosnippet="">
             <div className={styles.chrome}>
               <span className={styles.dots} aria-hidden="true">
                 <i />

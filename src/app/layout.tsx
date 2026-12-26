@@ -14,6 +14,7 @@ import JsonLd from "@/components/JsonLd";
 import MotionProvider from "@/components/motion/MotionProvider";
 import CookieBanner from "@/components/ui/CookieBanner";
 import { CONSENT_DEFAULT_SCRIPT } from "@/lib/consent";
+import { THEME_COLORS, THEME_SCRIPT } from "@/lib/theme";
 import { brand } from "@/lib/content";
 import { GA_MEASUREMENT_ID, SITE_DESCRIPTION, SITE_URL, siteSchema } from "@/lib/site";
 
@@ -79,8 +80,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08080A",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: THEME_COLORS.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
+  ],
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({
@@ -95,9 +99,14 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
+      // THEME_SCRIPT sets data-theme before hydration, so React must not
+      // complain that the attribute differs from the server render.
+      suppressHydrationWarning
       className={`${onest.variable} ${serif.variable} ${mono.variable} h-full`}
     >
       <head>
+        {/* Theme first — before paint, so there's no flash of the wrong theme. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* Consent Mode default — must run before gtag.js (see lib/consent.ts). */}
         {GA_MEASUREMENT_ID && <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }} />}
       </head>

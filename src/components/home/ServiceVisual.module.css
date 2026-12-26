@@ -38,7 +38,7 @@
   width: calc(33.33% - 28px);
   height: 26px;
   border-radius: 6px;
-  background: var(--c-accent);
+  background: var(--c-accent-mark);
   box-shadow: 0 0 24px rgb(var(--accent-rgb) / 0.6);
   animation: erpMove 4.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
@@ -64,13 +64,13 @@
   38%,
   50% {
     transform: translateX(calc(100% + 32px));
-    background: var(--c-accent);
+    background: var(--c-accent-mark);
     box-shadow: 0 0 24px rgb(var(--accent-rgb) / 0.6);
   }
   76%,
   92% {
     transform: translateX(calc(200% + 64px));
-    background: var(--c-accent);
+    background: var(--c-accent-mark);
     box-shadow: 0 0 24px rgb(var(--accent-rgb) / 0.5);
   }
   100% {
@@ -197,7 +197,7 @@
 .webScore em {
   font: 600 12px/1 var(--font-mono);
   font-style: normal;
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 
 @keyframes ring {
@@ -385,7 +385,7 @@
 }
 
 .log li:nth-child(odd) {
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 
 .scan {
@@ -534,7 +534,7 @@
   height: 18px;
   border-radius: 50%;
   background: rgb(var(--accent-rgb) / 0.14);
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
   font-size: 10px;
   animation: qaTick 4.4s ease infinite both;
 }
@@ -543,7 +543,7 @@
   justify-content: flex-end;
   border: 0;
   background: none;
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
   animation-delay: 2.2s;
 }
 
@@ -632,7 +632,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--c-accent);
+  background: var(--c-accent-mark);
   box-shadow: 0 0 10px var(--c-accent);
   animation: flowDot 1.8s linear infinite;
 }

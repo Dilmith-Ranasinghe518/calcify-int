@@ -45,7 +45,7 @@ export default function Capabilities() {
           return (
             <Reveal key={f.slug} delay={(i % 3) * 90} className={styles[f.size]}>
               <Spotlight className={styles.card} id={`cap-${f.slug}`}>
-                <div className={styles.visual} aria-hidden="true">
+                <div className={`${styles.visual} theme-dark`} aria-hidden="true">
                   <ServiceVisual kind={f.visual} />
                 </div>
                 <div className={styles.copy}>

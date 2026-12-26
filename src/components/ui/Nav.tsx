@@ -9,6 +9,7 @@ import { lockScroll } from "@/lib/scroll";
 import { HoverScramble } from "@/components/motion/Scramble";
 import Magnetic from "@/components/motion/Magnetic";
 import Wordmark from "./Wordmark";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Nav() {
   const pathname = usePathname();
@@ -84,6 +85,7 @@ export default function Nav() {
               </li>
             ))}
           </ul>
+          <ThemeToggle />
           <Magnetic strength={0.2}>
             <Link href={nav.cta.href} className="btn btn-primary">
               {nav.cta.label} <span aria-hidden="true">↗</span>
@@ -91,7 +93,9 @@ export default function Nav() {
           </Magnetic>
         </div>
 
-        {/* Mobile toggle */}
+        {/* Mobile: theme + menu toggle */}
+        <div className="flex items-center gap-2 lg:hidden">
+        <ThemeToggle />
         <button
           type="button"
           onClick={() => setMobileOpen((v) => !v)}
@@ -107,6 +111,7 @@ export default function Nav() {
             className={`block h-px w-5 bg-ink transition-transform duration-300 ${mobileOpen ? "-translate-y-[3.5px] -rotate-45" : ""}`}
           />
         </button>
+        </div>
       </nav>
 
       {/* Mobile sheet */}

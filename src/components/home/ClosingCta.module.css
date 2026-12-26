@@ -11,7 +11,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 55% 60% at 20% 45%, rgb(8 8 10 / 0.55), transparent 70%);
+  background: radial-gradient(ellipse 55% 60% at 20% 45%, rgb(var(--bg-rgb) / 0.55), transparent 70%);
 }
 
 .inner {
@@ -78,11 +78,16 @@
 .shell {
   border: 1px solid var(--c-line-2);
   border-radius: 14px;
-  background: rgb(8 9 11 / 0.88);
+  background: rgb(var(--bg-rgb) / 0.88);
   backdrop-filter: blur(14px);
-  box-shadow: 0 40px 100px -30px rgb(0 0 0 / 0.9);
+  box-shadow: 0 40px 100px -30px rgb(var(--shadow-rgb) / calc(0.9 * var(--shadow-k)));
   overflow: hidden;
   cursor: text;
+}
+
+/* On the cream page the translucent shell turns muddy grey; keep it solid. */
+:global(:root[data-theme="light"]) .shell {
+  background: rgb(var(--bg-rgb) / 0.97);
 }
 
 .shellBar {
@@ -134,7 +139,7 @@
 }
 
 .ok {
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 
 .ok a {

@@ -5,17 +5,19 @@
    Tailwind v4 is CSS-first: this @theme block replaces tailwind.config.ts.
    Each entry generates utilities (--color-void -> bg-void / text-void / ...).
    ========================================================================= */
-@theme {
-  --color-void: #08080a;
-  --color-panel: #0f0f12;
-  --color-line: #222227;
+/* `inline` makes utilities emit var(--c-*) directly, so they follow the
+   active theme — including dark islands (.theme-dark) inside light mode. */
+@theme inline {
+  --color-void: var(--c-bg);
+  --color-panel: var(--c-surface);
+  --color-line: var(--c-line);
 
-  --color-ink: #f2f1ec;
-  --color-muted: #9a9aa2;
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
 
-  --color-signal: #d4ff3f; /* chartreuse — the one accent */
-  --color-pulse: #b9a8ff; /* lavender — secondary highlights */
-  --color-cta: #d4ff3f;
+  --color-signal: var(--c-accent-ink); /* chartreuse (olive as text in light mode) */
+  --color-pulse: var(--c-accent-2);
+  --color-cta: var(--c-accent);
 
   --font-display: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
@@ -24,12 +26,23 @@
   --radius-pill: 999px;
 }
 
-/* Raw tokens for hand-written CSS and CSS modules. Unlayered, so they also
-   win over Tailwind's default --font-mono / --font-serif stacks. */
-:root {
+/* ===== THEMES =====
+   Dark is the default. <html data-theme="light|dark"> is set before paint by
+   the inline script in layout.tsx (saved choice, else the OS setting).
+   .theme-dark re-applies the dark palette to a subtree: the mock product
+   screens (code editor, dashboards, terminal, concept art) stay dark in
+   light mode, like screenshots of a dark-themed app.
+
+   --c-accent is the brand chartreuse for fills (buttons, chips, markers);
+   text and thin lines use --c-accent-ink, which turns deep olive in light
+   mode because chartreuse on white is unreadable. Text on an accent fill
+   always uses --c-on-accent. */
+:root,
+.theme-dark {
+  color-scheme: dark;
+  --scrub-floor: 0.4;
   /* Graphite neutrals, warm white type, one sharp chartreuse accent and a
-     soft lavender for secondary detail. Change the accent here and in
-     --accent-rgb and the whole site (canvas included) follows. */
+     soft lavender for secondary detail. */
   --c-bg: #08080a;
   --c-surface: #0f0f12;
   --c-surface-2: #16161a;
@@ -39,12 +52,65 @@
   --c-muted: #9a9aa2;
   --c-subtle: #7e7e86; /* 4.97:1 on --c-bg, 4.75:1 on --c-surface (WCAG AA) */
   --c-accent: #d4ff3f;
+  --c-accent-ink: #d4ff3f;
+  --c-accent-mark: #d4ff3f;
+  --c-on-accent: #08080a;
   --c-accent-2: #b9a8ff;
   --c-amber: #ffb454;
   --c-danger: #ff7a7a;
+  /* Glows, rules and the canvas. */
   --accent-rgb: 212 255 63;
   --accent-2-rgb: 185 168 255;
   --ink-rgb: 242 241 236;
+  --bg-rgb: 8 8 10;
+  --surface-rgb: 15 15 18;
+}
+
+/* Page-level only: dark islands (.theme-dark) must not reset these, or their
+   shadows would land at full black on the light page. */
+:root {
+  --shadow-rgb: 0 0 0;
+  --shadow-k: 1; /* scales shadow opacity; light mode softens them */
+  --lattice-ink-k: 1; /* scales the Lattice's ink lines and nodes */
+}
+
+.theme-dark {
+  color: var(--c-ink);
+}
+
+/* Warm paper, near-black type, olive for accent text. Every text colour is
+   at least 4.5:1 on --c-bg, --c-surface and --c-surface-2. */
+:root[data-theme="light"] {
+  --scrub-floor: 0.52;
+  color-scheme: light;
+  --c-bg: #f6f5f1;
+  --c-surface: #ffffff;
+  --c-surface-2: #eeede8;
+  --c-line: #e1dfd8;
+  --c-line-2: #cfccc3;
+  --c-ink: #121214; /* 17:1 */
+  --c-muted: #55555c; /* 6.8:1 */
+  --c-subtle: #6b6b72; /* 4.85:1 on bg, 4.51:1 on surface-2 */
+  --c-accent: #d4ff3f;
+  --c-accent-ink: #4f6b00; /* 5.6:1 */
+  --c-accent-mark: #7aa800; /* small squares, dots and bars on paper */
+  --c-on-accent: #08080a;
+  --c-accent-2: #5b45c9;
+  --c-amber: #8f5600;
+  --c-danger: #b42323;
+  --accent-rgb: 122 168 0; /* a lime that still reads on white, for glows and rules */
+  --accent-2-rgb: 91 69 201;
+  --ink-rgb: 18 18 20;
+  --bg-rgb: 246 245 241;
+  --surface-rgb: 255 255 255;
+  --shadow-rgb: 40 36 28;
+  --shadow-k: 0.35;
+  --lattice-ink-k: 0.55;
+}
+
+/* Non-colour tokens. Unlayered, so they also win over Tailwind's default
+   --font-mono / --font-serif stacks. */
+:root {
 
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-serif: var(--font-instrument), "Times New Roman", serif;
@@ -73,7 +139,7 @@ body {
 
 ::selection {
   background: var(--c-accent);
-  color: var(--c-bg);
+  color: var(--c-on-accent);
 }
 
 ::-webkit-scrollbar {
@@ -86,11 +152,11 @@ body {
   background: var(--c-line-2);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--c-accent);
+  background: var(--c-accent-mark);
 }
 
 :focus-visible {
-  outline: 2px solid var(--c-accent);
+  outline: 2px solid var(--c-accent-ink);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -134,7 +200,7 @@ body {
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.015em;
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 
 .eyebrow {
@@ -170,7 +236,7 @@ body {
   height: 6px;
   margin: -2px 0.65rem 0 0;
   vertical-align: middle;
-  background: var(--c-accent);
+  background: var(--c-accent-mark);
 }
 
 @media (max-width: 800px) {
@@ -196,7 +262,12 @@ body {
 }
 
 .scrub-word {
+  opacity: calc(var(--scrub-floor) + (1 - var(--scrub-floor)) * var(--lit, 1));
   transition: opacity 0.15s linear;
+}
+/* Olive accent words are lighter than ink on cream, so they keep more of it. */
+:root[data-theme="light"] .scrub-word:has(em) {
+  --scrub-floor: 0.75;
 }
 
 /* ===== BUTTONS ===== */
@@ -227,7 +298,7 @@ body {
 
 .btn-primary {
   background: var(--c-accent);
-  color: var(--c-bg);
+  color: var(--c-on-accent);
   box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / 0);
   transition:
     background 0.25s,
@@ -236,6 +307,7 @@ body {
 
 .btn-primary:hover {
   background: var(--c-ink);
+  color: var(--c-bg);
   box-shadow: 0 10px 40px -10px rgb(var(--accent-rgb) / 0.45);
 }
 
@@ -245,7 +317,7 @@ body {
 }
 
 .btn-ghost:hover {
-  border-color: var(--c-accent);
+  border-color: var(--c-accent-mark);
 }
 
 .btn[disabled] {
@@ -277,7 +349,7 @@ body {
 }
 
 .text-link:hover {
-  border-color: var(--c-accent);
+  border-color: var(--c-accent-mark);
 }
 
 .text-link:hover span {
@@ -389,7 +461,7 @@ body {
   width: 54px;
   height: 54px;
   margin: -27px 0 0 -27px;
-  border-color: var(--c-accent);
+  border-color: var(--c-accent-mark);
   background: rgb(var(--accent-rgb) / 0.1);
 }
 
@@ -411,7 +483,7 @@ body {
   font: 500 0.75rem/1 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--c-bg);
+  color: var(--c-on-accent);
   opacity: 0;
   transition: opacity 0.2s;
 }
@@ -433,7 +505,7 @@ body {
   right: 0;
   z-index: 90;
   height: 2px;
-  background: var(--c-accent);
+  background: var(--c-accent-mark);
   transform-origin: 0 50%;
   pointer-events: none;
 }
@@ -488,7 +560,7 @@ body {
   width: 0.2em;
   height: 0.2em;
   margin-left: 0.07em;
-  background: var(--c-accent);
+  background: var(--c-accent-mark);
   animation:
     letter-up 0.9s var(--ease-out-expo) 0.45s both,
     crystal-spin 1.4s var(--ease-out-expo) 1.1s infinite;
@@ -530,12 +602,12 @@ body {
 }
 
 .preloader-log span {
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 
 .preloader-log em {
   font-style: normal;
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 
 .preloader-rail {
@@ -550,7 +622,7 @@ body {
 .preloader-rail i {
   display: block;
   height: 100%;
-  background: var(--c-accent);
+  background: var(--c-accent-mark);
   transform-origin: left;
   transition: transform 0.12s linear;
 }
@@ -595,7 +667,7 @@ body {
   width: 0.2em;
   height: 0.2em;
   margin-left: 0.07em;
-  background: var(--c-accent);
+  background: var(--c-accent-mark);
   transition: transform 0.6s var(--ease-out-expo);
 }
 
@@ -616,7 +688,7 @@ a:focus-visible .wordmark-dot {
 .site-footer {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, rgb(8 8 10 / 0.4), rgb(8 8 10 / 0.85));
+  background: linear-gradient(180deg, rgb(var(--bg-rgb) / 0.4), rgb(var(--bg-rgb) / 0.85));
 }
 
 .footer-giant {
@@ -644,7 +716,7 @@ a:focus-visible .wordmark-dot {
   width: 0.19em;
   height: 0.19em;
   margin-left: 0.06em;
-  background: linear-gradient(180deg, var(--c-accent), rgb(var(--accent-rgb) / 0.1));
+  background: linear-gradient(180deg, var(--c-accent-mark), rgb(var(--accent-rgb) / 0.1));
 }
 
 /* ===== GLASS PANEL ===== */
@@ -686,8 +758,8 @@ a:focus-visible .wordmark-dot {
 .studio-nav-scrolled .studio-nav-inner {
   max-width: 1040px;
   border-color: var(--c-line-2);
-  background: rgb(15 15 18 / 0.78);
-  box-shadow: 0 12px 40px rgb(0 0 0 / 0.45);
+  background: rgb(var(--surface-rgb) / 0.78);
+  box-shadow: 0 12px 40px rgb(var(--shadow-rgb) / calc(0.45 * var(--shadow-k)));
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -718,7 +790,7 @@ a:focus-visible .wordmark-dot {
   content: "";
   width: 5px;
   height: 5px;
-  background: var(--c-accent);
+  background: var(--c-accent-mark);
 }
 
 .studio-nav-hover {
@@ -773,11 +845,11 @@ a:focus-visible .wordmark-dot {
 .mobile-sheet li a span {
   font: 500 0.75rem/1 var(--font-mono);
   letter-spacing: 0;
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 
 .mobile-sheet li a[aria-current="page"] {
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 
 .mobile-sheet-foot {
@@ -851,7 +923,7 @@ a:focus-visible .wordmark-dot {
   border: 1px solid var(--c-line-2);
   border-radius: var(--radius-card);
   background: var(--c-surface);
-  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.7);
+  box-shadow: 0 24px 60px -20px rgb(var(--shadow-rgb) / calc(0.7 * var(--shadow-k)));
   color: var(--c-ink);
   animation: cookie-banner-in 0.6s var(--ease-out-expo) both;
 }
@@ -870,7 +942,7 @@ a:focus-visible .wordmark-dot {
 }
 
 .cookie-banner__link:hover {
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 
 .cookie-banner__actions {
@@ -911,4 +983,58 @@ a:focus-visible .wordmark-dot {
   visibility: hidden;
   /* Keep the off-screen badge from ever widening the page. */
   right: 0 !important;
+}
+
+/* ===== THEME TOGGLE (components/ui/ThemeToggle.tsx) ===== */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  color: var(--c-muted);
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.theme-toggle:hover {
+  color: var(--c-ink);
+  border-color: var(--c-line-2);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--c-accent-ink);
+  outline-offset: 2px;
+}
+.theme-toggle svg {
+  grid-area: 1 / 1;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.3s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Show the icon for the current theme. */
+.theme-toggle-sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+:root[data-theme="light"] .theme-toggle-sun {
+  opacity: 1;
+  transform: none;
+}
+:root[data-theme="light"] .theme-toggle-moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+
+/* No colour transitions while the theme swaps. */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
 }

@@ -65,7 +65,7 @@ export default function ServicesPage() {
                     Explore {s.title.toLowerCase()} <span aria-hidden="true">↗</span>
                   </Link>
                 </div>
-                <div className={styles.serviceVisual} aria-hidden="true">
+                <div className={`${styles.serviceVisual} theme-dark`} aria-hidden="true">
                   <ServiceVisual kind={VISUAL[s.slug]} />
                 </div>
               </Spotlight>

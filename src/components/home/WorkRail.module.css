@@ -58,7 +58,7 @@
   display: inline-block;
   margin-left: 0.4rem;
   font-style: normal;
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
   animation: nudge 1.4s ease-in-out infinite;
 }
 
@@ -144,7 +144,7 @@
 }
 
 .cardTitleLink:hover {
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 
 .body p {
@@ -227,7 +227,7 @@
 .rail i {
   display: block;
   height: 100%;
-  background: var(--c-accent);
+  background: var(--c-accent-mark);
   transform-origin: left;
 }
 

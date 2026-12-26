@@ -68,6 +68,18 @@
   opacity: 1;
 }
 
+/* Light mode dims inactive steps with colour, not opacity: faded ink on cream
+   drops below AA, the muted tokens don't. */
+:global(:root[data-theme="light"]) .steps li {
+  opacity: 1;
+}
+:global(:root[data-theme="light"]) .steps li:not([data-active="true"]) h3 {
+  color: var(--c-muted);
+}
+:global(:root[data-theme="light"]) .steps li:not([data-active="true"]) .stepNum {
+  color: var(--c-subtle);
+}
+
 .steps h3 {
   font-size: 1.15rem;
   font-weight: 500;
@@ -96,7 +108,7 @@
 .stepNum {
   padding-top: 0.25rem;
   font: 500 0.75rem/1 var(--font-mono);
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 
 .stepBar {
@@ -105,7 +117,7 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: var(--c-accent);
+  background: var(--c-accent-mark);
   transform-origin: left;
 }
 
@@ -118,7 +130,7 @@
   border-radius: 14px;
   background: #0a0b0e;
   box-shadow:
-    0 40px 120px -20px rgb(0 0 0 / 0.9),
+    0 40px 120px -20px rgb(var(--shadow-rgb) / calc(0.9 * var(--shadow-k))),
     0 0 0 1px rgb(255 255 255 / 0.02),
     0 0 80px -30px rgb(var(--accent-rgb) / 0.45);
   overflow: hidden;
@@ -344,8 +356,8 @@
 .kw { color: #b49bff; }
 .str { color: var(--c-amber); }
 .cm { color: #5c6070; font-style: italic; }
-.tag { color: var(--c-accent); }
-.fn { color: var(--c-accent); }
+.tag { color: var(--c-accent-ink); }
+.fn { color: var(--c-accent-ink); }
 .num { color: #f78c6c; }
 .attr { color: var(--c-accent-2); }
 .punct { color: #8a8d99; }
@@ -357,7 +369,7 @@
   height: 1.15em;
   margin-left: 1px;
   vertical-align: text-bottom;
-  background: var(--c-accent);
+  background: var(--c-accent-mark);
   animation: blink 1s steps(1) infinite;
 }
 
@@ -372,7 +384,7 @@
 }
 
 .statusBar [data-ok="true"] {
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 
 /* ===== 03 Ship ===== */
@@ -408,7 +420,7 @@
 .termMark {
   display: grid;
   place-items: center;
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 
 .termLabel {
@@ -424,7 +436,7 @@
 }
 
 .termLine[data-done="true"] .termResult {
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 
 .termBar {
@@ -478,7 +490,7 @@
 }
 
 .termRegions span[data-up="true"] i {
-  background: var(--c-accent);
+  background: var(--c-accent-mark);
   box-shadow: 0 0 8px var(--c-accent);
 }
 
@@ -491,7 +503,7 @@
 .termLive {
   margin-top: 10px;
   font-weight: 600;
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
   animation: lineIn 0.35s ease both;
 }
 
@@ -553,7 +565,7 @@
   width: 26px;
   height: 26px;
   border-radius: 7px;
-  background: var(--c-accent);
+  background: var(--c-accent-mark);
   font-size: 13px;
   font-weight: 700;
 }
@@ -637,14 +649,14 @@
   gap: 7px;
   font-size: 12px;
   font-weight: 600;
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 
 .dLive i {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--c-accent);
+  background: var(--c-accent-mark);
   animation: glow 1.6s ease-in-out infinite;
 }
 
@@ -690,7 +702,7 @@
 .dKpi em {
   font-style: normal;
   font-size: 11px;
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 
 .spark {
@@ -804,11 +816,11 @@
 }
 .dStatus[data-s="2"] {
   background: rgb(var(--accent-rgb) / 0.14);
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 .dStatus[data-s="3"] {
   background: rgb(var(--accent-rgb) / 0.14);
-  color: var(--c-accent);
+  color: var(--c-accent-ink);
 }
 
 .dFeed {
@@ -845,11 +857,11 @@
   height: 7px;
   margin-top: 5px;
   border-radius: 50%;
-  background: var(--c-accent);
+  background: var(--c-accent-mark);
 }
 
 .dFeed li[data-tone="ok"] i {
-  background: var(--c-accent);
+  background: var(--c-accent-mark);
 }
 .dFeed li[data-tone="warn"] i {
   background: var(--c-amber);
